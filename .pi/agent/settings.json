@@ -1,0 +1,40 @@
+{
+  "lastChangelogVersion": "0.80.10",
+  "defaultProvider": "openai-codex",
+  "defaultModel": "gpt-5.6-sol",
+  "packages": [
+    {
+      "source": "npm:@marckrenn/pi-sub-bar",
+      "extensions": [
+        "-index.ts",
+        "-../pi-sub-core/index.ts"
+      ]
+    },
+    "npm:@tintinweb/pi-tasks",
+    "npm:@narumitw/pi-goal",
+    "npm:pi-mcp-adapter",
+    "npm:@dietrichgebert/ponytail",
+    "npm:pi-zentui",
+    "npm:@ogulcancelik/pi-herdr"
+  ],
+  "defaultThinkingLevel": "minimal",
+  "hideThinkingBlock": false,
+  "transport": "auto",
+  "editorPaddingX": 1,
+  "steeringMode": "one-at-a-time",
+  "theme": "dark",
+  "treeFilterMode": "default",
+  "doubleEscapeAction": "tree",
+  "defaultProjectTrust": "ask",
+  "collapseChangelog": true,
+  "showCacheMissNotices": true,
+  "enabledModels": [
+    "openai-codex/gpt-5.6-sol",
+    "openai-codex/gpt-5.6-terra",
+    "openai-codex/gpt-5.6-luna"
+  ],
+  "outputPad": 1,
+  "compaction": {
+    "enabled": true
+  }
+}

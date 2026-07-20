@@ -1,0 +1,69 @@
+[tools]
+bun = "latest"
+node = "latest"
+go = "latest"
+usage = "latest"
+worktrunk = "latest"
+starship = "latest"
+ripgrep = "latest"
+gh = "latest"
+grpcurl = "latest"
+herdr = "latest"
+golangci-lint = "latest"
+
+[settings]
+dotfiles = { root = "~/.dotfiles", default_mode = "symlink" }
+
+[dotfiles]
+"~/.config/starship.toml" = { mode = "symlink" }
+"~/.pi/agent/settings.json" = { mode = "symlink" }
+"~/.pi/agent/zentui.json" = { mode = "symlink" }
+"~/.config/mise/config.toml" = { mode = "symlink" }
+
+[bootstrap.mise_shell_activate]
+zshrc = "activate"
+fish = "activate"
+bash = "activate"
+
+[bootstrap.brew.taps]
+"nikitabobko/tap" = "https://github.com/nikitabobko/homebrew-tap"
+
+[bootstrap.packages]
+"brew-cask:orbstack" = "latest"
+"brew-cask:font-monaspace" = "latest"
+"brew-cask:nikitabobko/tap/aerospace" = "latest"
+
+[bootstrap.macos.dock]
+autohide = true
+show_recents = false
+
+[bootstrap.macos.finder]
+show_all_files = true
+show_pathbar = true
+preferred_view_style = "column"
+
+[shell_alias]
+l = "ls -lah --color"
+ga = "git add"
+gai = "git add -p"
+gc = "git commit"
+gd = "git diff"
+gds = "git diff --staged"
+gs = "git status"
+gr = "git rebase -i --autosquash"
+grc = "git rebase --continue"
+gch = "git checkout"
+gst = "git stash push"
+gsti = "git stash push -u"
+gstp = "git stash pop"
+gstl = "git stash list --stat"
+gf = "git fetch -p"
+gb = "git branch -a -vvv"
+glo = "git log --oneline --decorate --graph"
+glg = "git log --stat"
+gm = "git merge --ff-only"
+gl = "git pull"
+gp = "git push"
+gpf = "git push --force-with-lease --force-if-includes"
+gsw = "git switch"
+gswc = "git switch -c"
