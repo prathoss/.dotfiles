@@ -19,31 +19,60 @@ dotfiles = { root = "~/.dotfiles", default_mode = "symlink" }
 
 [dotfiles]
 "~/.config/starship.toml" = { mode = "symlink" }
+"~/.config/herdr/config.toml" = { mode = "symlink" }
+"~/.config/gh-dash/config.yml" = { mode = "symlink" }
+"~/.config/git/config" = { mode = "symlink" }
 "~/.pi/agent/settings.json" = { mode = "symlink" }
+"~/.pi/agent/keybindings.json" = { mode = "symlink" }
+"~/.pi/agent/tasks-config.json" = { mode = "symlink" }
+"~/.pi/agent/extensions/built_in_tools.ts" = { mode = "symlink" }
 "~/.pi/agent/zentui.json" = { mode = "symlink" }
 "~/.config/mise/config.toml" = { mode = "symlink" }
+"~/.bashrc/activate" = { block = '''
+eval "$(mise activate bash)"
+eval "$(starship init bash)"
+''' }
+"~/.zshrc/activate" = { block = '''
+eval "$(mise activate zsh)"
+eval "$(starship init zsh)"
+''' }
+"~/.config/fish/config.fish/activate" = { block = '''
+mise activate fish | source
+starship init fish | source
+''' }
 
-[bootstrap.mise_shell_activate]
-zshrc = "activate"
-fish = "activate"
-bash = "activate"
-
-[bootstrap.brew.taps]
-"nikitabobko/tap" = "https://github.com/nikitabobko/homebrew-tap"
+[bootstrap]
+brew = {}
+macos = {}
 
 [bootstrap.packages]
+"apt:build-essential" = "latest"
+"apt:docker.io" = "latest"
+"apt:gnupg" = "latest"
 "brew-cask:orbstack" = "latest"
 "brew-cask:font-monaspace" = "latest"
 "brew-cask:nikitabobko/tap/aerospace" = "latest"
 
-[bootstrap.macos.dock]
-autohide = true
-show_recents = false
+[bootstrap.linux.systemd.units.gpg-agent]
+description = "Launch GPG agent"
+type = "oneshot"
+remain_after_exit = true
+exec_start = "/usr/bin/gpgconf --launch gpg-agent"
 
-[bootstrap.macos.finder]
-show_all_files = true
-show_pathbar = true
-preferred_view_style = "column"
+[bootstrap.linux.systemd.units.herdr]
+description = "Herdr server"
+exec_start = "~/.local/share/mise/shims/herdr server"
+restart = "on-failure"
+restart_sec = "5s"
+start = false
+
+[bootstrap.hooks.post-tools]
+run = '''
+if [ "$(uname -s)" = "Linux" ]; then
+  [ "$(loginctl show-user "$USER" -p Linger --value)" = "yes" ] || sudo loginctl enable-linger "$USER"
+  systemctl --user start dev.mise.herdr.service
+fi
+'''
 
 [shell_alias]
 l = "ls -lah --color"
