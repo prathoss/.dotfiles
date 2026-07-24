@@ -3,19 +3,12 @@
   "defaultProvider": "openai-codex",
   "defaultModel": "gpt-5.6-sol",
   "packages": [
-    {
-      "source": "npm:@marckrenn/pi-sub-bar",
-      "extensions": [
-        "-index.ts",
-        "-../pi-sub-core/index.ts"
-      ]
-    },
     "npm:@tintinweb/pi-tasks",
     "npm:@narumitw/pi-goal",
-    "npm:pi-mcp-adapter",
     "npm:@dietrichgebert/ponytail",
     "npm:pi-zentui",
-    "npm:@ogulcancelik/pi-herdr"
+    "npm:@ogulcancelik/pi-herdr",
+    "npm:pi-mcp-adapter"
   ],
   "defaultThinkingLevel": "minimal",
   "hideThinkingBlock": false,
