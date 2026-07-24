@@ -10,6 +10,9 @@ gh = "latest"
 grpcurl = "latest"
 herdr = "latest"
 golangci-lint = "latest"
+pi = "latest"
+"aqua:dlvhdr/gh-dash" = "latest"
+jq = "latest"
 
 [settings]
 dotfiles = { root = "~/.dotfiles", default_mode = "symlink" }
