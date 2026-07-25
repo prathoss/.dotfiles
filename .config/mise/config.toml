@@ -22,6 +22,7 @@ dotfiles = { root = "~/.dotfiles", default_mode = "symlink" }
 "~/.gnupg/gpg-agent.conf" = { mode = "symlink" }
 "~/.config/starship.toml" = { mode = "symlink" }
 "~/.config/herdr/config.toml" = { mode = "symlink" }
+"~/.config/worktrunk/config.toml" = { mode = "symlink" }
 "~/.config/gh-dash/config.yml" = { mode = "symlink" }
 "~/.config/git/config" = { mode = "symlink" }
 "~/.pi/agent/settings.json" = { mode = "symlink" }
