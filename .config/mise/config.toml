@@ -81,6 +81,7 @@ start = false
 run = '''
 if [ "$(uname -s)" = "Linux" ]; then
   [ "$(loginctl show-user "$USER" -p Linger --value)" = "yes" ] || sudo loginctl enable-linger "$USER"
+  id -nG "$USER" | grep -qw docker || sudo usermod -aG docker "$USER"
   systemctl --user start dev.mise.herdr.service
 fi
 if command -v gpgconf >/dev/null; then
