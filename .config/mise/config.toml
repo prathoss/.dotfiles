@@ -16,6 +16,7 @@ jq = "latest"
 
 [settings]
 dotfiles = { root = "~/.dotfiles", default_mode = "symlink" }
+trusted_config_paths = ["~/projects/prathoss"]
 
 [dotfiles]
 "~/.post_login" = { mode = "symlink" }
