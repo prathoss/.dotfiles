@@ -1,0 +1,8 @@
+[commit]
+	gpgSign = true
+[fetch]
+	prune = true
+	pruneTags = true
+[user]
+	email = michal.bradac@icloud.com
+	name = Michal Bradáč
