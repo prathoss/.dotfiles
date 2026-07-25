@@ -28,3 +28,40 @@ mise bootstrap dotfiles apply
 ```
 
 Existing conflicting files are left untouched. Back them up first, then use `mise bootstrap dotfiles apply --force` only if they should be replaced.
+
+## GPG commit signing
+
+Generate a key and find its long ID:
+
+```sh
+gpg --full-gen-key
+gpg --list-secret-keys --keyid-format LONG michal.bradac@icloud.com
+```
+
+Set the resulting key ID as `user.signingkey` in `.config/git/config`.
+
+```sh
+git config --global user.signingkey <KEY_ID>
+```
+
+Then export the public key and add it to GitHub under **Settings → SSH and GPG keys**:
+
+```sh
+gpg --armor --export <KEY_ID>
+```
+
+Verify that signing and the passphrase prompt work:
+
+```sh
+printf test | gpg --local-user <KEY_ID> --clearsign >/dev/null
+```
+
+The bootstrap installs GnuPG, starts `gpg-agent` on Linux, sets `GPG_TTY`, and runs `~/.post_login` once per login session to cache the Git signing key passphrase. It links `.gnupg/gpg-agent.conf` with a one-year cache lifetime and reloads the agent automatically.
+
+Clear the agent cache manually with:
+
+```sh
+gpgconf --kill gpg-agent
+```
+
+Locking or suspending does not clear the cached passphrase; stopping the agent or shutting down does.

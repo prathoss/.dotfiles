@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+
+[[ -t 1 ]] || exit 0
+
+marker="${XDG_RUNTIME_DIR:-${TMPDIR:-/tmp}}/gpg-post-login-${UID}"
+[[ -e "$marker" ]] && exit 0
+
+key_id=$(git config --global --get user.signingkey) || exit 0
+printf test | gpg --local-user "$key_id" --clearsign >/dev/null && touch "$marker"
