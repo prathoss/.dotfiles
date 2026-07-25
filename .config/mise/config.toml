@@ -59,6 +59,7 @@ macos = {}
 [bootstrap.packages]
 "apt:build-essential" = "latest"
 "apt:docker.io" = "latest"
+"apt:docker-compose-v2" = "latest"
 "apt:gnupg" = "latest"
 "brew-cask:orbstack" = "latest"
 "brew-cask:font-monaspace" = "latest"
