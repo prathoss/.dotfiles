@@ -27,6 +27,7 @@ trusted_config_paths = ["~/projects/prathoss"]
 "~/.config/gh-dash/config.yml" = { mode = "symlink" }
 "~/.config/git/config" = { mode = "symlink" }
 "~/.pi/agent/settings.json" = { mode = "symlink" }
+"~/.pi/agent/APPEND_SYSTEM.md" = { mode = "symlink" }
 "~/.pi/agent/keybindings.json" = { mode = "symlink" }
 "~/.pi/agent/tasks-config.json" = { mode = "symlink" }
 "~/.pi/agent/extensions/built_in_tools.ts" = { mode = "symlink" }
