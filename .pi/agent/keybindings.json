@@ -1,3 +1,4 @@
 {
-  "app.model.select": ["ctrl+;"]
+  "app.model.select": ["ctrl+;"],
+  "tui.input.newLine": ["shift+enter", "ctrl+j", "ctrl+n"]
 }
