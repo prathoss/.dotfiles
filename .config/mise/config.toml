@@ -25,8 +25,8 @@ trusted_config_paths = ["~/projects/prathoss"]
 "~/.config/herdr/config.toml" = { mode = "symlink" }
 "~/.config/worktrunk/config.toml" = { mode = "symlink" }
 "~/.config/gh-dash/config.yml" = { mode = "symlink" }
-"~/.config/git/config" = { mode = "symlink" }
-"~/.pi/agent/settings.json" = { mode = "symlink" }
+"~/.config/git/config" = { mode = "copy" }
+"~/.pi/agent/settings.json" = { mode = "copy" }
 "~/.pi/agent/APPEND_SYSTEM.md" = { mode = "symlink" }
 "~/.pi/agent/keybindings.json" = { mode = "symlink" }
 "~/.pi/agent/tasks-config.json" = { mode = "symlink" }
@@ -60,6 +60,9 @@ macos = {}
 "apt:build-essential" = "latest"
 "apt:docker.io" = "latest"
 "apt:docker-compose-v2" = "latest"
+"apt:dbus-user-session" = "latest"
+"apt:rootlesskit" = "latest"
+"apt:slirp4netns" = "latest"
 "apt:gnupg" = "latest"
 "brew-cask:orbstack" = "latest"
 "brew-cask:font-monaspace" = "latest"
@@ -82,7 +85,15 @@ start = false
 run = '''
 if [ "$(uname -s)" = "Linux" ]; then
   [ "$(loginctl show-user "$USER" -p Linger --value)" = "yes" ] || sudo loginctl enable-linger "$USER"
-  id -nG "$USER" | grep -qw docker || sudo usermod -aG docker "$USER"
+  if id -nG "$USER" | grep -qw docker; then
+    sudo gpasswd --delete "$USER" docker
+  fi
+  getsubids "$USER" >/dev/null 2>&1 || sudo usermod --add-subuids 100000-165535 "$USER"
+  getsubids -g "$USER" >/dev/null 2>&1 || sudo usermod --add-subgids 100000-165535 "$USER"
+  sudo systemctl disable --now docker.service docker.socket
+  sudo rm -f /run/docker.sock
+  sudo ln -sf /usr/share/docker.io/contrib/dockerd-rootless*.sh /usr/bin/
+  dockerd-rootless-setuptool.sh install
   systemctl --user start dev.mise.herdr.service
 fi
 if command -v gpgconf >/dev/null; then
