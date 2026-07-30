@@ -94,16 +94,34 @@ keybindings:
       name: run pi agent in pull request
       command: >
         cd {{.RepoPath}} && wt switch pr:{{.PrNumber}} -x bash -- -c 'git pull --ff-only && pi --model "openai-codex/gpt-5.6-sol:high"'
+    - key: C
+      name: tuicr review
+      command: >
+        tuicr pr {{.PrNumber}}
 repoPaths:
 
 theme:
-    ui:
-        sectionsShowCount: true
-        table:
-            showSeparator: true
-            compact: false
+  colors:
+    text:
+      primary: "#F7F1FF"
+      secondary: "#5AD4E6"
+      inverted: "#F7F1FF"
+      faint: "#9799ad"
+      warning: "#FC618D"
+      success: "#7BD88F"
+    background:
+      selected: "#535155"
+    border:
+      primary: "#948AE3"
+      secondary: "#7BD88F"
+      faint: "#3E4057"
+  ui:
+    sectionsShowCount: true
+    table:
+      showSeparator: true
+      compact: false
 pager:
-    diff: ""
+  diff: ""
 confirmQuit: false
 showAuthorIcons: true
 smartFilteringAtLaunch: true
