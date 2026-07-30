@@ -13,6 +13,11 @@ golangci-lint = "latest"
 pi = "latest"
 "aqua:dlvhdr/gh-dash" = "latest"
 jq = "latest"
+claude = "latest"
+"github:grafana/mcp-grafana" = "latest"
+neovim = "stable"
+aws = { version = "latest", symlink_bins = true }
+"github:agavra/tuicr" = "latest"
 
 [settings]
 dotfiles = { root = "~/.dotfiles", default_mode = "symlink" }
@@ -28,7 +33,14 @@ trusted_config_paths = ["~/projects/prathoss"]
 "~/.config/git/config" = { mode = "copy" }
 "~/.pi/agent/settings.json" = { mode = "copy" }
 "~/.pi/agent/APPEND_SYSTEM.md" = { mode = "symlink" }
+"~/.pi/agent/extensions/built_in_tools.ts" = { mode = "symlink" }
+"~/.pi/agent/extensions/prompt-ui/index.ts" = {}
+"~/.pi/agent/extensions/prompt-ui/test.ts" = {}
+"~/.pi/agent/extensions/tuicr/index.test.ts" = {}
+"~/.pi/agent/extensions/tuicr/index.ts" = {}
 "~/.pi/agent/keybindings.json" = { mode = "symlink" }
+"~/.pi/agent/prompts/lead.md" = {}
+"~/.pi/agent/settings.json" = { mode = "copy" }
 "~/.pi/agent/tasks-config.json" = { mode = "symlink" }
 "~/.pi/agent/extensions/built_in_tools.ts" = { mode = "symlink" }
 "~/.pi/agent/zentui.json" = { mode = "symlink" }

@@ -6,11 +6,10 @@
     "npm:@tintinweb/pi-tasks",
     "npm:@narumitw/pi-goal",
     "npm:@dietrichgebert/ponytail",
-    "npm:pi-zentui",
     "npm:@ogulcancelik/pi-herdr",
     "npm:pi-mcp-adapter"
   ],
-  "defaultThinkingLevel": "minimal",
+  "defaultThinkingLevel": "high",
   "hideThinkingBlock": false,
   "transport": "auto",
   "editorPaddingX": 1,
