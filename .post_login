@@ -2,8 +2,34 @@
 
 [[ -t 1 ]] || exit 0
 
-marker="${XDG_RUNTIME_DIR:-${TMPDIR:-/tmp}}/gpg-post-login-${UID}"
-[[ -e "$marker" ]] && exit 0
+aws sts get-caller-identity >/dev/null 2>&1 || aws sso login
 
-key_id=$(git config --global --get user.signingkey) || exit 0
-printf test | gpg --local-user "$key_id" --clearsign >/dev/null && touch "$marker"
+marker="${XDG_RUNTIME_DIR:-${TMPDIR:-/tmp}}/gpg-post-login-${UID}"
+if [[ ! -e "$marker" ]] && key_id=$(git config --global --get user.signingkey); then
+  printf test | gpg --local-user "$key_id" --clearsign >/dev/null && touch "$marker"
+fi
+
+if busctl --user get-property org.freedesktop.secrets /org/freedesktop/secrets/collection/login org.freedesktop.Secret.Collection Locked 2>/dev/null | grep -qx 'b true'; then
+  echo "Unlock Gnome keyring:"
+  read -rsp "Keyring password: " PASSWORD; echo
+  # ponytail: GNOME's supported unlock prompt requires a GUI; use its headless D-Bus API.
+  printf '%s' "$PASSWORD" | python3 -c '
+import sys
+import dbus
+
+bus = dbus.SessionBus()
+path = "/org/freedesktop/secrets"
+service = dbus.Interface(bus.get_object("org.freedesktop.secrets", path), "org.freedesktop.Secret.Service")
+_, session = service.OpenSession("plain", dbus.String("", variant_level=1))
+secret = dbus.Struct((session, dbus.ByteArray(), dbus.ByteArray(sys.stdin.buffer.read()), "text/plain"), signature="oayays")
+internal = dbus.Interface(bus.get_object("org.freedesktop.secrets", path), "org.gnome.keyring.InternalUnsupportedGuiltRiddenInterface")
+try:
+    internal.UnlockWithMasterPassword(path + "/collection/login", secret)
+except dbus.DBusException as error:
+    print(f"Failed to unlock Gnome keyring: {error.get_dbus_message()}", file=sys.stderr)
+    raise SystemExit(1)
+'
+  status=$?
+  unset PASSWORD
+  (( status == 0 )) || exit "$status"
+fi
