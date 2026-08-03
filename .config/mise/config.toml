@@ -41,7 +41,6 @@ trusted_config_paths = ["~/projects/prathoss"]
 "~/.pi/agent/prompts/lead.md" = {}
 "~/.pi/agent/settings.json" = { mode = "copy" }
 "~/.pi/agent/tasks-config.json" = { mode = "symlink" }
-"~/.pi/agent/zentui.json" = { mode = "symlink" }
 "~/.config/mise/config.toml" = { mode = "symlink" }
 "~/.bashrc/activate" = { block = '''
 export GPG_TTY="$(tty)"
