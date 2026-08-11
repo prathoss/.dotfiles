@@ -20,6 +20,7 @@ aws = { version = "latest", symlink_bins = true }
 "github:agavra/tuicr" = "latest"
 acli = "latest"
 ast-grep = "latest"
+fd = "latest"
 
 [settings]
 dotfiles = { root = "~/.dotfiles", default_mode = "symlink" }
