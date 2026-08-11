@@ -67,6 +67,17 @@ starship init fish | source
 brew = {}
 macos = {}
 
+[bootstrap.hooks.pre-packages]
+run = '''
+set -eu
+
+curl -fsSL https://yazi-rs.github.io/builds/yazi-keyring.gpg \
+  | sudo tee /usr/share/keyrings/yazi-keyring.gpg >/dev/null
+
+echo "deb [signed-by=/usr/share/keyrings/yazi-keyring.gpg] https://yazi-rs.github.io/builds/ stable main" \
+  | sudo tee /etc/apt/sources.list.d/yazi.list >/dev/null
+'''
+
 [bootstrap.packages]
 "apt:build-essential" = "latest"
 "apt:docker.io" = "latest"
@@ -75,6 +86,8 @@ macos = {}
 "apt:rootlesskit" = "latest"
 "apt:slirp4netns" = "latest"
 "apt:gnupg" = "latest"
+"apt:file" = "latest"
+"apt:yazi" = "latest"
 "brew-cask:orbstack" = "latest"
 "brew-cask:ghostty" = "latest"
 "brew-cask:zed" = "latest"
