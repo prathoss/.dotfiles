@@ -21,6 +21,11 @@ aws = { version = "latest", symlink_bins = true }
 acli = "latest"
 ast-grep = "latest"
 fd = "latest"
+"aqua:grafana/gcx" = "latest"
+"github:incident-io/inc" = "latest"
+"npm:ntn" = "latest"
+sentry-cli = "latest"
+"github:can1357/oh-my-pi" = "latest"
 
 [settings]
 dotfiles = { root = "~/.dotfiles", default_mode = "symlink" }
