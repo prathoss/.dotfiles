@@ -39,6 +39,10 @@ trusted_config_paths = ["~/projects/prathoss"]
 "~/.config/worktrunk/config.toml" = { mode = "symlink" }
 "~/.config/gh-dash/config.yml" = { mode = "symlink" }
 "~/.config/git/config" = { mode = "copy" }
+"~/.agents/skills/jira/SKILL.md" = { mode = "symlink" }
+"~/.agents/skills/git-commit/SKILL.md" = { mode = "symlink" }
+"~/.agents/skills/pull-request-description/SKILL.md" = { mode = "symlink" }
+"~/.agents/skills/pull-request-description/DESCRIPTION_TEMPLATE.md" = { mode = "symlink" }
 "~/.pi/agent/APPEND_SYSTEM.md" = { mode = "symlink" }
 "~/.pi/agent/extensions/built_in_tools.ts" = { mode = "symlink" }
 "~/.pi/agent/extensions/prompt-ui/index.ts" = {}
