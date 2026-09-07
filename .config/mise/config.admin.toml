@@ -17,18 +17,6 @@ create_home = true
 "apt:rootlesskit" = "latest"
 "apt:slirp4netns" = "latest"
 "apt:uidmap" = "latest"
-"apt:yazi" = "latest"
-
-[bootstrap.hooks.pre-packages]
-run = '''
-set -eu
-
-curl -fsSL https://yazi-rs.github.io/builds/yazi-keyring.gpg \
-  | sudo tee /usr/share/keyrings/yazi-keyring.gpg >/dev/null
-
-echo "deb [signed-by=/usr/share/keyrings/yazi-keyring.gpg] https://yazi-rs.github.io/builds/ stable main" \
-  | sudo tee /etc/apt/sources.list.d/yazi.list >/dev/null
-'''
 
 [bootstrap.hooks.post-packages]
 run = '''
