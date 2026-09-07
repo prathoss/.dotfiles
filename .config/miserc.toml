@@ -1,0 +1,2 @@
+# Load the platform-specific config automatically.
+auto_env = true

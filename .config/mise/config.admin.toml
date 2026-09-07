@@ -1,0 +1,75 @@
+[bootstrap.groups.agent]
+
+[bootstrap.users.agent]
+group = "agent"
+home = "/home/agent"
+shell = "/bin/bash"
+comment = "Agent account"
+create_home = true
+
+[bootstrap.packages]
+"apt:build-essential" = "latest"
+"apt:curl" = "latest"
+"apt:dbus-user-session" = "latest"
+"apt:file" = "latest"
+"apt:gnupg" = "latest"
+"apt:iptables" = "latest"
+"apt:rootlesskit" = "latest"
+"apt:slirp4netns" = "latest"
+"apt:uidmap" = "latest"
+"apt:yazi" = "latest"
+
+[bootstrap.hooks.pre-packages]
+run = '''
+set -eu
+
+curl -fsSL https://yazi-rs.github.io/builds/yazi-keyring.gpg \
+  | sudo tee /usr/share/keyrings/yazi-keyring.gpg >/dev/null
+
+echo "deb [signed-by=/usr/share/keyrings/yazi-keyring.gpg] https://yazi-rs.github.io/builds/ stable main" \
+  | sudo tee /etc/apt/sources.list.d/yazi.list >/dev/null
+'''
+
+[bootstrap.hooks.post-packages]
+run = '''
+set -eu
+
+agent=agent
+agent_uid=$(id -u "$agent")
+subid_size=65536
+
+if [ "$(sudo loginctl show-user "$agent" -p Linger --value 2>/dev/null || true)" != "yes" ]; then
+  sudo loginctl enable-linger "$agent"
+fi
+
+has_subid_range() {
+  sudo awk -F: -v user="$agent" -v uid="$agent_uid" -v size="$subid_size" \
+    '$1 == user || $1 == uid { if ($3 >= size) found = 1 } END { exit(found ? 0 : 1) }' "$1" 2>/dev/null
+}
+
+for subid_file in /etc/subuid /etc/subgid; do
+  if ! sudo test -e "$subid_file"; then
+    sudo install -m 644 /dev/null "$subid_file"
+  fi
+done
+
+if ! has_subid_range /etc/subuid || ! has_subid_range /etc/subgid; then
+  range_start=100000
+  while :; do
+    range_end=$((range_start + subid_size - 1))
+    if sudo awk -F: -v start="$range_start" -v end="$range_end" \
+      '$2 <= end && ($2 + $3 - 1) >= start { found = 1 } END { exit(found ? 1 : 0) }' \
+      /etc/subuid /etc/subgid 2>/dev/null; then
+      break
+    fi
+    range_start=$((range_start + subid_size))
+  done
+
+  if ! has_subid_range /etc/subuid; then
+    sudo usermod --add-subuids "${range_start}-${range_end}" "$agent"
+  fi
+  if ! has_subid_range /etc/subgid; then
+    sudo usermod --add-subgids "${range_start}-${range_end}" "$agent"
+  fi
+fi
+'''

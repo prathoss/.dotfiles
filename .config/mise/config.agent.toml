@@ -1,0 +1,32 @@
+[bootstrap.hooks.post-tools]
+run = '''
+set -eu
+
+[ "$(uname -s)" = "Linux" ] || exit 0
+
+: "${XDG_RUNTIME_DIR:?Log in as agent so XDG_RUNTIME_DIR is available}"
+export PATH="$HOME/bin:$PATH"
+
+if [ ! -x "$HOME/bin/dockerd" ]; then
+  curl -fsSL https://get.docker.com/rootless | sh
+fi
+
+if ! systemctl --user is-enabled docker.service >/dev/null 2>&1; then
+  "$HOME/bin/dockerd-rootless-setuptool.sh" install
+fi
+systemctl --user enable --now docker.service
+
+case "$(uname -m)" in
+  x86_64) compose_arch=x86_64 ;;
+  aarch64|arm64) compose_arch=aarch64 ;;
+  *) echo "Unsupported architecture for Docker Compose: $(uname -m)" >&2; exit 1 ;;
+esac
+
+compose_plugin="$HOME/.docker/cli-plugins/docker-compose"
+if [ ! -x "$compose_plugin" ]; then
+  mkdir -p "$(dirname "$compose_plugin")"
+  curl -fL "https://github.com/docker/compose/releases/latest/download/docker-compose-linux-${compose_arch}" \
+    -o "$compose_plugin"
+  chmod +x "$compose_plugin"
+fi
+'''

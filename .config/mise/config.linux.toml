@@ -1,0 +1,19 @@
+[bootstrap.linux.systemd.units.gpg-agent]
+description = "Launch GPG agent"
+type = "oneshot"
+remain_after_exit = true
+exec_start = "/usr/bin/gpgconf --launch gpg-agent"
+
+[bootstrap.linux.systemd.units.herdr]
+description = "Herdr server"
+exec_start = "~/.local/share/mise/shims/herdr server"
+restart = "on-failure"
+restart_sec = "5s"
+start = false
+
+[bootstrap.hooks.post-tools]
+run = '''
+if command -v gpgconf >/dev/null 2>&1; then
+  gpgconf --reload gpg-agent
+fi
+'''

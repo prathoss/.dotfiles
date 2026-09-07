@@ -1,0 +1,11 @@
+[tools]
+aws = { version = "latest", symlink_bins = true }
+"github:grafana/mcp-grafana" = "latest"
+acli = "latest"
+"aqua:grafana/gcx" = "latest"
+"github:incident-io/inc" = "latest"
+"npm:ntn" = "latest"
+sentry-cli = "latest"
+
+[dotfiles]
+"~/.agents/skills/jira/SKILL.md" = { mode = "symlink" }
