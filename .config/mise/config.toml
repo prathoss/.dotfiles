@@ -24,6 +24,13 @@ fd = "latest"
 dotfiles = { root = "~/.dotfiles", default_mode = "symlink" }
 trusted_config_paths = ["~/projects/prathoss"]
 
+[bootstrap.mise_shell_activate]
+zprofile = "shims"
+zshrc = "activate"
+bash_profile = "shims"
+bashrc = "activate"
+fish = "activate"
+
 [dotfiles]
 "~/.post_login" = { mode = "symlink" }
 "~/.gnupg/gpg-agent.conf" = { mode = "symlink" }
@@ -51,7 +58,7 @@ trusted_config_paths = ["~/projects/prathoss"]
 "~/.pi/agent/prompts/lead.md" = {}
 "~/.pi/agent/settings.json" = { mode = "copy" }
 "~/.pi/agent/tasks-config.json" = { mode = "symlink" }
-"~/.bashrc/activate" = { block = '''
+"~/.bashrc/config_env" = { block = '''
 mise_profile="${XDG_CONFIG_HOME:-$HOME/.config}/mise/profile.env"
 if [[ -r "$mise_profile" ]]; then
   source "$mise_profile"
@@ -89,11 +96,10 @@ export MISE_AUTO_ENV=true
 ''' }
 "~/.bashrc/tools" = { block = '''
 export GPG_TTY="$(tty)"
-eval "$(mise activate bash)"
 eval "$(wt config shell init bash)"
 eval "$(starship init bash)"
 ''' }
-"~/.zshrc/activate" = { block = '''
+"~/.zshrc/config_env" = { block = '''
 mise_profile="${XDG_CONFIG_HOME:-$HOME/.config}/mise/profile.env"
 if [[ -r "$mise_profile" ]]; then
   source "$mise_profile"
@@ -131,11 +137,10 @@ export MISE_AUTO_ENV=true
 ''' }
 "~/.zshrc/tools" = { block = '''
 export GPG_TTY="$(tty)"
-eval "$(mise activate zsh)"
 eval "$(wt config shell init zsh)"
 eval "$(starship init zsh)"
 ''' }
-"~/.config/fish/config.fish/activate" = { block = '''
+"~/.config/fish/config.fish/config_env" = { block = '''
 set -l mise_profile "$XDG_CONFIG_HOME/mise/profile.env"
 if not set -q XDG_CONFIG_HOME
   set mise_profile "$HOME/.config/mise/profile.env"
@@ -186,7 +191,6 @@ set -gx MISE_AUTO_ENV true
 ''' }
 "~/.config/fish/config.fish/tools" = { block = '''
 set -gx GPG_TTY (tty)
-mise activate fish | source
 wt config shell init fish | source
 starship init fish | source
 ''' }
