@@ -48,6 +48,9 @@ fish = "activate"
 "~/.agents/skills/git-commit/SKILL.md" = { mode = "symlink" }
 "~/.agents/skills/pull-request-description/SKILL.md" = { mode = "symlink" }
 "~/.agents/skills/pull-request-description/DESCRIPTION_TEMPLATE.md" = { mode = "symlink" }
+"~/.omp/agent/APPEND_SYSTEM.md" = { mode = "symlink" }
+"~/.omp/agent/config.yml" = { mode = "symlink" }
+"~/.omp/agent/models.yml" = { mode = "symlink" }
 "~/.pi/agent/APPEND_SYSTEM.md" = { mode = "symlink" }
 "~/.pi/agent/extensions/built_in_tools.ts" = { mode = "symlink" }
 "~/.pi/agent/extensions/prompt-ui/index.ts" = {}
