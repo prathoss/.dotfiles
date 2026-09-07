@@ -1,6 +1,14 @@
 [bootstrap]
 brew = {}
-macos = {}
+
+[bootstrap.macos.dock]
+autohide = true
+show_recents = false
+
+[bootstrap.macos.finder]
+show_all_files = true
+show_pathbar = true
+preferred_view_style = "column"
 
 [bootstrap.packages]
 "brew-cask:orbstack" = "latest"
