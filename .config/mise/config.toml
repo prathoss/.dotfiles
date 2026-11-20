@@ -32,7 +32,6 @@ bashrc = "activate"
 fish = "activate"
 
 [dotfiles]
-"~/.post_login" = { mode = "symlink" }
 "~/.gnupg/gpg-agent.conf" = { mode = "symlink" }
 "~/.config/starship.toml" = { mode = "symlink" }
 "~/.config/herdr/config.toml" = { mode = "symlink" }
@@ -197,6 +196,46 @@ set -gx GPG_TTY (tty)
 wt config shell init fish | source
 starship init fish | source
 ''' }
+
+[tasks.post-login]
+description = "Check AWS credentials and unlock the Git signing key at login"
+raw = true
+quiet = true
+run = '''
+#!/usr/bin/env bash
+[[ -t 0 && -t 1 ]] || exit 0
+GPG_TTY=$(tty)
+export GPG_TTY
+
+if [[ "${MISE_PURPOSE:-}" == oddin ]] && command -v aws >/dev/null 2>&1; then
+  aws sts get-caller-identity >/dev/null 2>&1 || aws sso login
+fi
+
+if key_id=$(git config --global --includes --get user.signingkey); then
+  printf test | gpg --local-user "$key_id" --clearsign >/dev/null
+fi
+'''
+
+[dotfiles."~/.bash_profile/post_login"]
+block = '''
+if [[ $- == *i* ]]; then
+  mise -C "$HOME" run --skip-tools post-login
+fi
+'''
+
+[dotfiles."~/.zlogin/post_login"]
+block = '''
+if [[ -o interactive ]]; then
+  mise -C "$HOME" run --skip-tools post-login
+fi
+'''
+
+[dotfiles."~/.config/fish/config.fish/post_login"]
+block = '''
+if status is-login; and status is-interactive
+    mise -C "$HOME" run --skip-tools post-login
+end
+'''
 
 [bootstrap.hooks.pre-dotfiles]
 run = '''

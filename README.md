@@ -141,7 +141,11 @@ Export the public key and add it to the relevant Git hosting account:
 gpg --armor --export <KEY_ID>
 ```
 
-The accounts keep separate credentials and signing keys. The login hook performs AWS SSO login only for the `oddin` purpose; it does not prompt for general credentials or unlock a desktop keyring automatically.
+Interactive Bash, Zsh, and Fish **login shells** run the `post-login` mise task. After updating the checkout, run `mise dot apply` to update the shell startup blocks. If `~/.post_login` still points to the deleted script in the checkout, remove that obsolete symlink.
+
+Reconnect over SSH to start a fresh login session, or run `mise -C "$HOME" run --skip-tools post-login` to check credentials now. Non-login shells and non-interactive SSH commands do not run the task automatically.
+
+The `oddin` purpose checks AWS credentials and runs `aws sso login` only if the check fails. For any purpose, a configured `user.signingKey` triggers a test signature; GPG handles the passphrase prompt and its cache. Neither step unlocks a desktop keyring.
 
 Clear the GPG agent cache manually with:
 
