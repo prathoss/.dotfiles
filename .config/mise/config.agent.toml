@@ -1,3 +1,19 @@
+[env]
+MISE_ROLE = "agent"
+_.path = ["~/bin"]
+
+[tools]
+docker-compose = "latest"
+
+[dotfiles."~/.docker/cli-plugins/docker-compose"]
+permissions = "0755"
+content = '''
+#!/bin/sh
+set -e
+compose=$(mise -C "$HOME" which docker-compose)
+exec "$compose" "$@"
+'''
+
 [bootstrap.hooks.post-tools]
 run = '''
 set -eu
@@ -15,18 +31,4 @@ if ! systemctl --user is-enabled docker.service >/dev/null 2>&1; then
   "$HOME/bin/dockerd-rootless-setuptool.sh" install
 fi
 systemctl --user enable --now docker.service
-
-case "$(uname -m)" in
-  x86_64) compose_arch=x86_64 ;;
-  aarch64|arm64) compose_arch=aarch64 ;;
-  *) echo "Unsupported architecture for Docker Compose: $(uname -m)" >&2; exit 1 ;;
-esac
-
-compose_plugin="$HOME/.docker/cli-plugins/docker-compose"
-if [ ! -x "$compose_plugin" ]; then
-  mkdir -p "$(dirname "$compose_plugin")"
-  curl -fL "https://github.com/docker/compose/releases/latest/download/docker-compose-linux-${compose_arch}" \
-    -o "$compose_plugin"
-  chmod +x "$compose_plugin"
-fi
 '''

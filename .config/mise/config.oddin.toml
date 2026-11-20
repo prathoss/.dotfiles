@@ -1,3 +1,6 @@
+[env]
+MISE_PURPOSE = "oddin"
+
 [tools]
 aws = { version = "latest", symlink_bins = true }
 acli = "latest"

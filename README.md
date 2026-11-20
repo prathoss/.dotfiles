@@ -4,7 +4,7 @@
 
 - Linux or macOS
 - [Git](https://git-scm.com/)
-- [mise](https://mise.jdx.dev/getting-started.html)
+- [mise](https://mise.jdx.dev/getting-started.html) 2026.11.10 or newer
 - Internet access for mise to download the configured tools
 - Optional: a Nerd Font for the Starship prompt icons (the macOS bootstrap installs Monaspace)
 
@@ -19,7 +19,21 @@ The platform is detected automatically:
 - The purpose is optional: no purpose or `personal`, or `oddin`.
 - `personal` and `oddin` are mutually exclusive.
 
-The first bootstrap explicitly selects the profile. The final bootstrap hook stores the selection in the untracked, account-local file `~/.config/mise/profile.env`. Shell activation reads that file on later sessions. Edit it to change the profile; on Linux it must contain `MISE_ROLE=admin` or `MISE_ROLE=agent`.
+Pass `-E` and `--save-env` on the first bootstrap to store the selection in `~/.config/mise/miserc.local.toml`. Later shells and bootstraps read it without an exported `MISE_ENV`. The selected configs supply `MISE_ROLE`, `MISE_PURPOSE`, and the agent's `~/bin` path through mise activation. To change profiles, repeat bootstrap with the new selection. `--save-env` writes **before** hooks run: if validation rejects a selection, correct it with `-E` and `--save-env`.
+
+### Migrating an existing account
+
+Before updating an installation that uses `~/.config/mise/profile.env`, run this **with the old checkout still active**, in a shell where the old profile is loaded:
+
+```sh
+printf 'Current selection: %s\n' "${MISE_ENV:-<none>}"
+if [ -n "${MISE_ENV:-}" ]; then
+  mise -E "$MISE_ENV" bootstrap --only final-hook --save-env
+fi
+mise dot unapply '~/.bashrc/config_env' '~/.zshrc/config_env' '~/.config/fish/config.fish/config_env'
+```
+
+Removing a declaration does not remove a previously installed shell block. If you already updated, remove just the `mise:config_env` marker blocks from those three startup files, then bootstrap with the role and purpose recorded in `profile.env`. On agent accounts, move any existing `~/.docker/cli-plugins/docker-compose` binary to a backup **outside** the plugin directory before applying the new launcher. After bootstrap, open a fresh login session and check `mise config ls` before deleting the obsolete `profile.env`.
 
 ## Bootstrap from Git
 
@@ -30,7 +44,7 @@ The first bootstrap explicitly selects the profile. The final bootstrap hook sto
 Run this as the existing Linux administrator:
 
 ```sh
-MISE_AUTO_ENV=true MISE_ENV=admin,personal mise bootstrap \
+mise -E admin,personal bootstrap --save-env \
   --from https://github.com/prathoss/.dotfiles.git \
   --from-dir "$HOME/.dotfiles"
 ```
@@ -40,7 +54,7 @@ Remove `,personal` for no purpose, or replace it with `,oddin`.
 After the first apply, preview later changes with:
 
 ```sh
-MISE_ENV=admin,personal mise bootstrap --dry-run
+mise bootstrap --dry-run
 ```
 
 The admin bootstrap installs Ubuntu/Debian host prerequisites, creates the regular `agent` account and its home directory, allocates rootless-container subordinate IDs, and enables lingering for agent. It does not clone agent dotfiles, choose agent's purpose, install agent tools, or run agent bootstrap.
@@ -50,26 +64,26 @@ The admin bootstrap installs Ubuntu/Debian host prerequisites, creates the regul
 After the admin has created the account, log in as `agent`. The agent bootstraps independently:
 
 ```sh
-MISE_AUTO_ENV=true MISE_ENV=agent,personal mise bootstrap \
+mise -E agent,personal bootstrap --save-env \
   --from https://github.com/prathoss/.dotfiles.git \
   --from-dir "$HOME/.dotfiles"
 ```
 
 Run this as the agent's login session, not through `sudo`, so `XDG_RUNTIME_DIR` and the user systemd manager are available. Remove `,personal` for no purpose, or replace it with `,oddin`.
 
-The agent bootstrap installs rootless Docker and Docker Compose in the agent's home, then manages the agent-owned Docker user service. It performs no sudo or system-package installation.
+The agent bootstrap installs rootless Docker, manages its user service, and installs the `docker-compose` mise tool. Docker discovers the tool through a managed launcher at `~/.docker/cli-plugins/docker-compose`. Check with `docker compose version`. No sudo or system-package installation runs as the agent.
 
 ### macOS
 
 macOS has no role selection:
 
 ```sh
-MISE_AUTO_ENV=true MISE_ENV=personal mise bootstrap \
+mise -E personal bootstrap --save-env \
   --from https://github.com/prathoss/.dotfiles.git \
   --from-dir "$HOME/.dotfiles"
 ```
 
-Omit `MISE_ENV` for no purpose, or replace `personal` with `oddin`.
+For no purpose on a fresh Mac, omit both `-E personal` and `--save-env`. To clear a previously saved purpose, remove the `env` key from `~/.config/mise/miserc.local.toml`. For the work profile, replace `personal` with `oddin`.
 
 Once the checkout exists, open a new shell so the account-local profile is loaded. Then use `--from` with `--update` to fast-forward the checkout and bootstrap the currently selected profile:
 

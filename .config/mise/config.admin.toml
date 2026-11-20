@@ -1,3 +1,6 @@
+[env]
+MISE_ROLE = "admin"
+
 [bootstrap.groups.agent]
 
 [bootstrap.users.agent]

@@ -25,10 +25,8 @@ dotfiles = { root = "~/.dotfiles", default_mode = "symlink" }
 trusted_config_paths = ["~/projects/prathoss"]
 
 [bootstrap.mise_shell_activate]
-zprofile = "shims"
-zshrc = "activate"
-bash_profile = "shims"
-bashrc = "activate"
+zsh = "activate"
+bash = "activate"
 fish = "activate"
 
 [dotfiles]
@@ -39,10 +37,12 @@ fish = "activate"
 "~/.config/gh-dash/config.yml" = { mode = "symlink" }
 "~/.config/git/config" = { mode = "copy" }
 "~/.config/mise/config.toml" = { mode = "symlink" }
+"~/.config/mise/miserc.toml" = { source = "~/.dotfiles/.config/miserc.toml" }
 "~/.config/mise/config.linux.toml" = { mode = "symlink" }
 "~/.config/mise/config.macos.toml" = { mode = "symlink" }
 "~/.config/mise/config.admin.toml" = { mode = "symlink" }
 "~/.config/mise/config.agent.toml" = { mode = "symlink" }
+"~/.config/mise/config.personal.toml" = { mode = "symlink" }
 "~/.config/mise/config.oddin.toml" = { mode = "symlink" }
 "~/.agents/skills/git-commit/SKILL.md" = { mode = "symlink" }
 "~/.agents/skills/pull-request-description/SKILL.md" = { mode = "symlink" }
@@ -60,136 +60,15 @@ fish = "activate"
 "~/.pi/agent/prompts/lead.md" = {}
 "~/.pi/agent/settings.json" = { mode = "copy" }
 "~/.pi/agent/tasks-config.json" = { mode = "symlink" }
-"~/.bashrc/config_env" = { block = '''
-mise_profile="${XDG_CONFIG_HOME:-$HOME/.config}/mise/profile.env"
-if [[ -r "$mise_profile" ]]; then
-  source "$mise_profile"
-fi
-
-case "$(uname -s)" in
-Linux)
-  case "${MISE_ROLE:-}" in
-    admin|agent) mise_env="$MISE_ROLE" ;;
-    *) mise_env="" ;;
-  esac
-  if [[ -n "${MISE_PURPOSE:-}" ]]; then
-    mise_env="${mise_env:+$mise_env,}$MISE_PURPOSE"
-  fi
-  if [[ -n "$mise_env" ]]; then
-    export MISE_ENV="$mise_env"
-  else
-    unset MISE_ENV
-  fi
-  export MISE_PURPOSE
-  if [[ "${MISE_ROLE:-}" == agent ]]; then
-    export PATH="$HOME/bin:$PATH"
-  fi
-  ;;
-Darwin)
-  if [[ -n "${MISE_PURPOSE:-}" ]]; then
-    export MISE_ENV="$MISE_PURPOSE"
-  else
-    unset MISE_ENV
-  fi
-  export MISE_PURPOSE
-  ;;
-esac
-export MISE_AUTO_ENV=true
-''' }
 "~/.bashrc/tools" = { block = '''
 export GPG_TTY="$(tty)"
 eval "$(wt config shell init bash)"
 eval "$(starship init bash)"
 ''' }
-"~/.zshrc/config_env" = { block = '''
-mise_profile="${XDG_CONFIG_HOME:-$HOME/.config}/mise/profile.env"
-if [[ -r "$mise_profile" ]]; then
-  source "$mise_profile"
-fi
-
-case "$(uname -s)" in
-Linux)
-  case "${MISE_ROLE:-}" in
-    admin|agent) mise_env="$MISE_ROLE" ;;
-    *) mise_env="" ;;
-  esac
-  if [[ -n "${MISE_PURPOSE:-}" ]]; then
-    mise_env="${mise_env:+$mise_env,}$MISE_PURPOSE"
-  fi
-  if [[ -n "$mise_env" ]]; then
-    export MISE_ENV="$mise_env"
-  else
-    unset MISE_ENV
-  fi
-  export MISE_PURPOSE
-  if [[ "${MISE_ROLE:-}" == agent ]]; then
-    export PATH="$HOME/bin:$PATH"
-  fi
-  ;;
-Darwin)
-  if [[ -n "${MISE_PURPOSE:-}" ]]; then
-    export MISE_ENV="$MISE_PURPOSE"
-  else
-    unset MISE_ENV
-  fi
-  export MISE_PURPOSE
-  ;;
-esac
-export MISE_AUTO_ENV=true
-''' }
 "~/.zshrc/tools" = { block = '''
 export GPG_TTY="$(tty)"
 eval "$(wt config shell init zsh)"
 eval "$(starship init zsh)"
-''' }
-"~/.config/fish/config.fish/config_env" = { block = '''
-set -l mise_profile "$XDG_CONFIG_HOME/mise/profile.env"
-if not set -q XDG_CONFIG_HOME
-  set mise_profile "$HOME/.config/mise/profile.env"
-end
-
-set -l mise_role ""
-set -l mise_purpose ""
-if test -r "$mise_profile"
-  set mise_role (string match -rg '^MISE_ROLE=(admin|agent)$' <$mise_profile)
-  set mise_purpose (string match -rg '^MISE_PURPOSE=(personal|oddin)$' <$mise_profile)
-end
-
-set -e MISE_ROLE
-set -e MISE_PURPOSE
-if test -n "$mise_role"
-  set -gx MISE_ROLE "$mise_role"
-end
-if test -n "$mise_purpose"
-  set -gx MISE_PURPOSE "$mise_purpose"
-end
-
-switch (uname -s)
-  case Linux
-    set -l mise_env ""
-    if test "$mise_role" = admin; or test "$mise_role" = agent
-      set mise_env "$mise_role"
-    end
-    if test -n "$mise_purpose"
-      set mise_env (string join , $mise_env $mise_purpose)
-    end
-    if test -n "$mise_env"
-      set -gx MISE_ENV "$mise_env"
-    else
-      set -e MISE_ENV
-    end
-    if test "$mise_role" = agent
-      set -gx PATH "$HOME/bin" $PATH
-    end
-  case Darwin
-    if test -n "$mise_purpose"
-      set -gx MISE_ENV "$mise_purpose"
-    else
-      set -e MISE_ENV
-    end
-end
-
-set -gx MISE_AUTO_ENV true
 ''' }
 "~/.config/fish/config.fish/tools" = { block = '''
 set -gx GPG_TTY (tty)
@@ -269,44 +148,19 @@ if [ ! -e "$git_local" ]; then
 fi
 '''
 
-[bootstrap.hooks.final]
+[bootstrap.hooks.pre-packages]
+description = "Check the selected bootstrap profile"
 run = '''
-set -eu
-
-profile="${XDG_CONFIG_HOME:-$HOME/.config}/mise/profile.env"
-if [ ! -e "$profile" ] && [ -n "${MISE_ENV:-}" ]; then
-  role=""
-  purpose=""
-  case ",$MISE_ENV," in
-    *,admin,*) role=admin ;;
-    *,agent,*) role=agent ;;
-  esac
-  case ",$MISE_ENV," in
-    *,personal,*) purpose=personal ;;
-  esac
-  case ",$MISE_ENV," in
-    *,oddin,*)
-      if [ -n "$purpose" ]; then
-        echo "Choose only one purpose: personal or oddin." >&2
-        exit 1
-      fi
-      purpose=oddin
-      ;;
-  esac
-
-  if [ "$(uname -s)" = "Linux" ] && [ -z "$role" ]; then
-    echo "Linux profile selection must include MISE_ENV=admin or MISE_ENV=agent." >&2
-    exit 1
-  fi
-
-  mkdir -p "$(dirname "$profile")"
-  umask 077
-  {
-    printf '# Account-local mise profile; keep only the two assignments below.\n'
-    printf 'MISE_ROLE=%s\n' "$role"
-    printf 'MISE_PURPOSE=%s\n' "$purpose"
-  } > "$profile"
-fi
+{% set profiles = mise_env | default(value=[]) %}
+{% if "personal" in profiles and "oddin" in profiles %}
+echo "Choose only one purpose: personal or oddin." >&2; exit 1
+{% elif os() == "linux" and (("admin" in profiles) == ("agent" in profiles)) %}
+echo "Choose exactly one Linux role: admin or agent." >&2; exit 1
+{% elif os() != "linux" and ("admin" in profiles or "agent" in profiles) %}
+echo "The admin and agent roles are Linux-only." >&2; exit 1
+{% else %}
+:
+{% endif %}
 '''
 
 [shell_alias]
