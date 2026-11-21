@@ -11,10 +11,11 @@ show_pathbar = true
 preferred_view_style = "column"
 
 [bootstrap.packages]
+"brew:acsandmann/tap/rift" = "latest"
+"brew:hex" = "latest"
 "brew-cask:orbstack" = "latest"
 "brew-cask:ghostty" = "latest"
 "brew-cask:zed" = "latest"
 "brew-cask:font-monaspace" = "latest"
 "brew-cask:font-jetbrains-mono" = "latest"
 "brew-cask:font-jetbrains-mono-nerd-font" = "latest"
-"brew-cask:nikitabobko/tap/aerospace" = "latest"
