@@ -12,7 +12,7 @@ preferred_view_style = "column"
 
 [bootstrap.packages]
 "brew:acsandmann/tap/rift" = "latest"
-"brew:hex" = "latest"
+"brew-cask:anomalyco/tap/hex" = "latest"
 "brew-cask:orbstack" = "latest"
 "brew-cask:ghostty" = "latest"
 "brew-cask:zed" = "latest"
