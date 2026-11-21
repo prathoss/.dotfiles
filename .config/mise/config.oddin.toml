@@ -8,6 +8,3 @@ acli = "latest"
 "github:incident-io/inc" = "latest"
 "npm:ntn" = "latest"
 "github:getsentry/cli" = "latest"
-
-[dotfiles]
-"~/.agents/skills/jira/SKILL.md" = { mode = "symlink" }

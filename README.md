@@ -108,6 +108,8 @@ mise bootstrap dotfiles apply
 
 Existing conflicting files are left untouched. Back them up first, then use `mise bootstrap dotfiles apply --force` only if they should be replaced.
 
+All profiles link `~/.agents` directly to `~/.dotfiles/.agents`, so new skills are available without another apply. If `~/.agents` is an existing directory, move it to a backup first, then run `mise dot apply '~/.agents'`. Review any local-only files in the backup before restoring them: writes through the new link change the checkout.
+
 ## Agent password and Docker
 
 The agent account is created without an automatic password. Set one manually from the admin account when password login is wanted:
