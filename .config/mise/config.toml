@@ -139,11 +139,8 @@ if [ ! -e "$git_local" ]; then
     if [ -n "$gpg_sign" ]; then
       printf '\n[commit]\n\tgpgSign = %s\n' "$gpg_sign"
     fi
-    if [ -z "$signing_key" ] && [ -z "$gpg_sign" ]; then
-      printf '\n# Optional GPG commit signing:\n'
-      printf '# [user]\n#\tsigningKey = YOUR_KEY_ID\n'
-      printf '# [commit]\n#\tgpgSign = true\n'
-    fi
+    printf '\n'
+    cat "$HOME/.dotfiles/.config/git/local.config"
   } > "$git_local"
 fi
 '''

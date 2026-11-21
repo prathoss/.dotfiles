@@ -6,9 +6,3 @@
 	email = michal.bradac@icloud.com
 [include]
 	path = local.config
-
-# Optional GPG commit signing:
-# [user]
-# 	signingKey = YOUR_KEY_ID
-# [commit]
-# 	gpgSign = true

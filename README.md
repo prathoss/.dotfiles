@@ -132,7 +132,7 @@ An existing rootful Docker installation is not removed or disabled automatically
     email = michal.bradac@icloud.com
 ```
 
-It includes the neighboring `~/.config/git/local.config`, which is created only when missing. Edit `local.config` for account-specific identity or signing changes. It is not a dotfile target, so those edits survive later bootstraps and never appear as changes in this repository.
+It includes the neighboring `~/.config/git/local.config`. On first creation, bootstrap preserves the account's Git identity and signing settings and adds the commented signing example from `.config/git/local.config` in the checkout. Edit the installed file for account-specific overrides; later bootstraps leave it untouched.
 
 All profiles initially use:
 
@@ -140,20 +140,42 @@ All profiles initially use:
 Michal Bradáč <michal.bradac@icloud.com>
 ```
 
-Signing is disabled by default. To enable it, generate or import a separate key for the account, then uncomment and configure the signing block in `~/.config/git/local.config`:
+### Create a GPG key for signing commits
+
+Signing is off by default. Run these commands as the account that will sign commits. First, check the Git identity and look for an existing signing key:
+
+```sh
+git var GIT_AUTHOR_IDENT
+gpg --list-secret-keys --fingerprint
+```
+
+If you already have a key marked `S` (signing) with the right email, reuse it. Otherwise, replace the example name and email below with your Git identity. For GitHub, use an email verified on your account.
+
+```sh
+gpg --quick-generate-key 'Your Name <you@example.com>' ed25519 sign 1y
+gpg --list-secret-keys --fingerprint 'you@example.com'
+```
+
+Choose a strong passphrase when prompted. The new key expires in one year. Copy the full fingerprint printed directly below `sec` for your key, removing any spaces.
+
+In `~/.config/git/local.config`, uncomment the signing settings and replace `YOUR_FINGERPRINT` below with that fingerprint:
 
 ```gitconfig
 [user]
-    signingKey = YOUR_KEY_ID
+    signingKey = YOUR_FINGERPRINT
 [commit]
     gpgSign = true
 ```
 
-Export the public key and add it to the relevant Git hosting account:
+Export the **public** key, replacing `YOUR_FINGERPRINT` with the same value. Add the entire output, including the `BEGIN` and `END` lines, to your Git host (on GitHub: **Settings → SSH and GPG keys → New GPG key**). Never upload the private key.
 
 ```sh
-gpg --armor --export <KEY_ID>
+gpg --armor --export YOUR_FINGERPRINT
 ```
+
+After your next commit, run `git verify-commit HEAD` in that repository. `Good signature` confirms the commit was signed and verified locally.
+
+### Login checks
 
 Interactive Bash, Zsh, and Fish **login shells** run the `post-login` mise task. After updating the checkout, run `mise dot apply` to update the shell startup blocks. If `~/.post_login` still points to the deleted script in the checkout, remove that obsolete symlink.
 
