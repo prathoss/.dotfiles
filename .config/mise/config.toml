@@ -53,6 +53,7 @@ fish = "activate"
 "~/.config/mise/config.oddin.toml" = { mode = "symlink" }
 "~/.agents" = { mode = "symlink" }
 "~/.omp/agent/APPEND_SYSTEM.md" = { mode = "symlink" }
+"~/.omp/agent/agents" = { mode = "symlink" }
 "~/.omp/agent/config.yml" = { mode = "symlink" }
 "~/.omp/agent/models.yml" = { mode = "symlink" }
 "~/.pi/agent/APPEND_SYSTEM.md" = { mode = "symlink" }
