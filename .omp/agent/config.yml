@@ -1,15 +1,34 @@
 modelRoles:
-  default: openai-codex/gpt-5.6-sol
-  slow: openai-codex/gpt-6-astra:high
-  smol: openai-codex/gpt-5.6-luna:high
-  plan: openai-codex/gpt-6-astra:xhigh
-  task: openai-codex/gpt-5.6-sol:auto
+  default: anthropic/claude-opus-5-5
+  slow: anthropic/claude-fable-5-2:xhigh
+  smol: anthropic/claude-haiku-5-5:high
+  plan: anthropic/claude-fable-5-2:xhigh
+  task: anthropic/claude-haiku-5-5:auto
+  worker: anthropic/claude-sonnet-5-5:high
+  advisor: anthropic/claude-haiku-5-5:medium
+  tiny: anthropic/claude-haiku-5-5:low
+  coordinator: anthropic/claude-opus-5-5:xhigh
+  commit: anthropic/claude-haiku-5-5:low
+  fast_worker: anthropic/claude-haiku-5-5:high
+  good_worker: anthropic/claude-sonnet-5-5:high
+  reviewer: anthropic/claude-opus-5-5:high
+  tester: oddin/glm-5.3-flash:auto
+  critic_opus: anthropic/claude-opus-5-5:xhigh
+  critic_astra: openai-codex/gpt-6.2-astra:xhigh
+  drafter_fable: anthropic/claude-fable-5-2:high
+  drafter_sol: openai-codex/gpt-6.2-sol:high
+  drafter_mimo: oddin/mimo-v2.6-pro:medium
+  judge_opus: anthropic/claude-opus-5-5:high
+  judge_astra: openai-codex/gpt-6.2-astra:high
+  judge_glm: oddin/glm-5.3-flash:high
 symbolPreset: nerd
 composer:
   shape: band
+  tokenRate: true
+  providerIcon: true
 theme:
   dark: titanium
-setupVersion: 2
+setupVersion: 3
 autoResume: true
 ask:
   enabled: false
@@ -18,14 +37,110 @@ astGrep:
 github:
   enabled: true
 task:
-  eager: preferred
-  enableEffort: true
+  eager: always
+  enableEffort: false
+  agentModelOverrides:
+    reviewer: "@reviewer"
+    worker: "@worker"
+    delivery-coordinator: "@coordinator"
+    mimir: "@worker"
+    scout: "@smol"
+    task: "@default"
+    manual-qa-tester: "@tester"
+    plan-critic-opus: "@critic_opus"
+    plan-critic-astra: "@critic_astra"
+    plan-drafter-fable: "@drafter_fable"
+    plan-drafter-sol: "@drafter_sol"
+    plan-drafter-mimo: "@drafter_mimo"
+    plan-judge-opus: "@judge_opus"
+    plan-judge-astra: "@judge_astra"
+    plan-judge-glm: "@judge_glm"
+    review-ux: "@reviewer"
+    review-simplicity: "@reviewer"
+    review-edge-cases: "@reviewer"
+    review-security: "@reviewer"
+  agentAdvisor:
+    worker: "@advisor"
 advisor:
-  enabled: true
+  enabled: false
   syncBacklog: "3"
   immuneTurns: 1
 retry:
   fallbackChains:
     tiny:
-      - openai-codex/gpt-5.6-luna
+      - oddin/glm-5.3-flash
+    default:
+      - openai-codex/gpt-6.2-sol
+      - oddin/mimo-v2.6-pro
+      - oddin/glm-5.3-flash
+    slow:
+      - anthropic/claude-opus-5-5
+      - oddin/mimo-v2.6-pro
+      - oddin/glm-5.3-flash
+    smol:
+      - oddin/glm-5.3-flash
+    advisor:
+      - oddin/glm-5.3-flash:high
+    worker:
+      - oddin/mimo-v2.6-pro
+      - oddin/glm-5.3-flash
+    coordinator:
+      - oddin/mimo-v2.6-pro
+      - oddin/glm-5.3-flash
+    fast_worker:
+      - oddin/glm-5.3-flash:high
+    good_worker:
+      - oddin/mimo-v2.6-pro
+      - oddin/glm-5.3-flash
+    plan:
+      - openai-codex/gpt-6.2-astra
+      - oddin/mimo-v2.6-pro
+      - oddin/glm-5.3-flash
+    task:
+      - oddin/glm-5.3-flash
+    memory:
+      - oddin/glm-5.3-flash
+    anthropic/claude-fable-5-2:
+      - anthropic/claude-opus-5-5
+    reviewer:
+      - openai-codex/gpt-6.2-sol
+      - oddin/mimo-v2.6-pro:medium
+disabledProviders:
+  - amazon-bedrock
+  - bedrock-mantle
 defaultThinkingLevel: auto
+eval:
+  py: false
+dev:
+  autoqaConsent: denied
+memory:
+  backend: mnemopi
+codexResets:
+  autoRedeem5h: "no"
+  autoRedeemWeekly: "no"
+claudeResets:
+  autoRedeem5h: "no"
+  autoRedeemWeekly: "no"
+  autoRedeemFable: "yes"
+plan:
+  autosave: true
+debug:
+  enabled: false
+ida:
+  enabled: false
+lsp:
+  diagnosticsOnWrite: false
+update:
+  auto: false
+browser:
+  cmux: false
+  headless: true
+  webkit: true
+personality: pragmatic
+tui:
+  textSizing: true
+display:
+  subagentLivePreview: false
+  showTokenUsage: true
+  showTurnTime: true
+  cacheMissMarker: true
