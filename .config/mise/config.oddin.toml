@@ -1,5 +1,6 @@
 [env]
 MISE_PURPOSE = "oddin"
+AWS_DEFAULT_PROFILE = "oddin-wl-odds-feed-test"
 
 [tools]
 aws = { version = "latest", symlink_bins = true }
