@@ -1,0 +1,139 @@
+{
+  "dismissed": {
+    "findSkillsPrompt": true
+  },
+  "lastSelectedAgents": [
+    "amp",
+    "cline",
+    "codex",
+    "cursor",
+    "droid",
+    "fx",
+    "gemini-cli",
+    "github-copilot",
+    "kilo",
+    "kimi-code-cli",
+    "opencode",
+    "pi",
+    "warp",
+    "zed",
+    "claude-code"
+  ],
+  "skills": {
+    "archify": {
+      "commit": "ab5b2bc1db94ae3a49763f81b049f79a75f7298a",
+      "installedAt": "2026-10-23T09:46:28.786Z",
+      "skillFolderHash": "daf4c4b8f234956f3fe267b5063780040e1e1c00",
+      "skillPath": "archify/SKILL.md",
+      "source": "tt-a1i/archify",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/tt-a1i/archify.git",
+      "updatedAt": "2026-12-09T16:26:06.849Z"
+    },
+    "asd-ste100": {
+      "commit": "c5026c9e262e62bf8c500a46a195a92b2469765f",
+      "installedAt": "2026-11-23T17:28:43.923Z",
+      "skillFolderHash": "c5026c9e262e62bf8c500a46a195a92b2469765f",
+      "skillPath": "SKILL.md",
+      "source": "danyuchn/asd-ste100-skill",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/danyuchn/asd-ste100-skill.git",
+      "updatedAt": "2026-12-09T16:26:13.654Z"
+    },
+    "codebase-design": {
+      "commit": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
+      "installedAt": "2026-10-18T08:58:39.034Z",
+      "pluginName": "mattpocock-skills",
+      "skillFolderHash": "4cbe1c131e1ea54109cb1e4e5f3c505810db6606",
+      "skillPath": "skills/engineering/codebase-design/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-12-09T16:25:51.370Z"
+    },
+    "find-skills": {
+      "commit": "b8bd9835b665fc434c9ed54247a5f320a4208707",
+      "installedAt": "2026-10-18T08:56:22.290Z",
+      "skillFolderHash": "76a98a285cb0434f3d39e1a873823556330e398b",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "source": "vercel-labs/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/skills.git",
+      "updatedAt": "2026-12-09T16:25:51.285Z"
+    },
+    "golang-code-style": {
+      "commit": "545e9d9aaf00df6a5ac8ff6c7bb3f977a6621bbf",
+      "installedAt": "2026-10-18T08:56:48.458Z",
+      "skillFolderHash": "22fb4807a19faee2955bd45b3eee737cfdeaed41",
+      "skillPath": "skills/golang-code-style/SKILL.md",
+      "source": "samber/cc-skills-golang",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
+      "updatedAt": "2026-12-09T16:24:45.410Z"
+    },
+    "golang-design-patterns": {
+      "commit": "545e9d9aaf00df6a5ac8ff6c7bb3f977a6621bbf",
+      "installedAt": "2026-10-18T08:56:14.636Z",
+      "skillFolderHash": "fb87c71aa1f81e500a8ddf852e0c1bcc10d546e8",
+      "skillPath": "skills/golang-design-patterns/SKILL.md",
+      "source": "samber/cc-skills-golang",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
+      "updatedAt": "2026-12-09T16:24:45.327Z"
+    },
+    "golang-naming": {
+      "commit": "545e9d9aaf00df6a5ac8ff6c7bb3f977a6621bbf",
+      "installedAt": "2026-10-18T16:36:06.318Z",
+      "skillFolderHash": "181da3ab2e1d18b6ce5bac8c9b166f9ff277e190",
+      "skillPath": "skills/golang-naming/SKILL.md",
+      "source": "samber/cc-skills-golang",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
+      "updatedAt": "2026-12-09T16:24:45.512Z"
+    },
+    "tdd": {
+      "commit": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
+      "installedAt": "2026-10-18T23:20:12.632Z",
+      "pluginName": "mattpocock-skills",
+      "skillFolderHash": "667dbdd00c09d0e2189e082986e6a4d61a67c2a6",
+      "skillPath": "skills/engineering/tdd/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-12-09T16:25:51.534Z"
+    },
+    "thermo-nuclear-code-quality-review": {
+      "commit": "e8c120c934bfba4e95da2644a9fa573181c92bff",
+      "installedAt": "2026-11-25T14:59:18.606Z",
+      "skillFolderHash": "d9c8935dd560b3b6f5941247d04a1843f8c7cc35",
+      "skillPath": "cursor-team-kit/skills/thermo-nuclear-code-quality-review/SKILL.md",
+      "source": "cursor/plugins",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cursor/plugins.git",
+      "updatedAt": "2026-12-09T16:26:13.788Z"
+    },
+    "wait-what": {
+      "commit": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
+      "installedAt": "2026-10-18T23:19:58.956Z",
+      "pluginName": "mattpocock-skills",
+      "skillFolderHash": "c8b050e6b8c711be1a9008ceacb2126914f0763e",
+      "skillPath": "skills/productivity/wait-what/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-12-09T16:25:51.453Z"
+    },
+    "writing-for-agents": {
+      "commit": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
+      "installedAt": "2026-10-22T20:06:12.857Z",
+      "pluginName": "mattpocock-skills",
+      "skillFolderHash": "ad2925850efb8973a72d2e666f7a975f9a2d4a9b",
+      "skillPath": "skills/productivity/writing-for-agents/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-12-09T16:25:51.624Z"
+    }
+  },
+  "version": 3
+}
