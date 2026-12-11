@@ -19,10 +19,17 @@ neovim = "stable"
 ast-grep = "latest"
 fd = "latest"
 "github:can1357/oh-my-pi" = "latest"
+codex = "latest"
+rust-analyzer = "latest"
+"go:golang.org/x/tools/gopls" = "latest"
+"npm:typescript-language-server" = "latest"
+"npm:typescript" = "latest"
+rust = "stable"
 
 [settings]
 dotfiles = { root = "~/.dotfiles", default_mode = "symlink" }
 trusted_config_paths = ["~/projects/prathoss"]
+experimental = true
 
 [bootstrap.mise_shell_activate]
 zsh = "activate"
