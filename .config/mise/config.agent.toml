@@ -4,6 +4,7 @@ _.path = ["~/bin"]
 
 [tools]
 docker-compose = "latest"
+"github:docker/buildx" = { version = "latest", bin = "docker-buildx" }
 
 [dotfiles."~/.docker/cli-plugins/docker-compose"]
 permissions = "0755"
@@ -12,6 +13,15 @@ content = '''
 set -e
 compose=$(mise -C "$HOME" which docker-compose)
 exec "$compose" "$@"
+'''
+
+[dotfiles."~/.docker/cli-plugins/docker-buildx"]
+permissions = "0755"
+content = '''
+#!/bin/sh
+set -e
+buildx=$(mise -C "$HOME" which docker-buildx)
+exec "$buildx" "$@"
 '''
 
 [bootstrap.hooks.post-tools]
