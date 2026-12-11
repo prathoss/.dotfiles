@@ -100,26 +100,8 @@ if key_id=$(git config --global --includes --get user.signingkey); then
 fi
 '''
 
-[dotfiles."~/.bash_profile/post_login"]
-block = '''
-if [[ $- == *i* ]]; then
-  mise -C "$HOME" run --skip-tools post-login
-fi
-'''
-
-[dotfiles."~/.zlogin/post_login"]
-block = '''
-if [[ -o interactive ]]; then
-  mise -C "$HOME" run --skip-tools post-login
-fi
-'''
-
-[dotfiles."~/.config/fish/config.fish/post_login"]
-block = '''
-if status is-login; and status is-interactive
-    mise -C "$HOME" run --skip-tools post-login
-end
-'''
+[tasks.aws-login]
+run = "aws sts get-caller-identity >/dev/null 2>&1 || aws sso login --use-device-code"
 
 [bootstrap.hooks.pre-dotfiles]
 run = '''
