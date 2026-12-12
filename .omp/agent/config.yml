@@ -13,14 +13,14 @@ modelRoles:
   good_worker: anthropic/claude-sonnet-5-5:high
   reviewer: anthropic/claude-opus-5-5:high
   tester: oddin/glm-5.3-flash:auto
-  critic_opus: anthropic/claude-opus-5-5:xhigh
-  critic_astra: openai-codex/gpt-6.2-astra:xhigh
-  drafter_fable: anthropic/claude-fable-5-2:high
-  drafter_sol: openai-codex/gpt-6.2-sol:high
-  drafter_mimo: oddin/mimo-v2.6-pro:medium
-  judge_opus: anthropic/claude-opus-5-5:high
-  judge_astra: openai-codex/gpt-6.2-astra:high
-  judge_glm: oddin/glm-5.3-flash:high
+  critic_anthropic: anthropic/claude-opus-5-5:xhigh
+  critic_openai: openai-codex/gpt-6.2-astra:xhigh
+  drafter_anthropic: anthropic/claude-fable-5-2:high
+  drafter_openai: openai-codex/gpt-6.2-sol:high
+  drafter_oddin: oddin/mimo-v2.6-pro:medium
+  judge_anthropic: anthropic/claude-opus-5-5:high
+  judge_openai: openai-codex/gpt-6.2-astra:high
+  judge_oddin: oddin/glm-5.3-flash:high
 symbolPreset: nerd
 composer:
   shape: band
@@ -47,14 +47,14 @@ task:
     scout: "@smol"
     task: "@default"
     manual-qa-tester: "@tester"
-    plan-critic-opus: "@critic_opus"
-    plan-critic-astra: "@critic_astra"
-    plan-drafter-fable: "@drafter_fable"
-    plan-drafter-sol: "@drafter_sol"
-    plan-drafter-mimo: "@drafter_mimo"
-    plan-judge-opus: "@judge_opus"
-    plan-judge-astra: "@judge_astra"
-    plan-judge-glm: "@judge_glm"
+    plan-critic-anthropic: "@critic_anthropic"
+    plan-critic-openai: "@critic_openai"
+    plan-drafter-anthropic: "@drafter_anthropic"
+    plan-drafter-openai: "@drafter_openai"
+    plan-drafter-oddin: "@drafter_oddin"
+    plan-judge-anthropic: "@judge_anthropic"
+    plan-judge-openai: "@judge_openai"
+    plan-judge-oddin: "@judge_oddin"
     review-ux: "@reviewer"
     review-simplicity: "@reviewer"
     review-edge-cases: "@reviewer"

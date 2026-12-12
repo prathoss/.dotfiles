@@ -58,9 +58,9 @@ How to prove the change works.
 
 Run the council after the user agrees on the big picture. Skip it for a small change (one module, no interface or data-store change) or when the user says to skip; then write the plan alone.
 
-1. **Draft.** Dispatch `plan-drafter-fable`, `plan-drafter-sol`, and `plan-drafter-mimo` in ONE parallel task call with the same brief: goal, scope, out of scope, decisions agreed with the user, constraints, key code locations, and the 3-section layout from Plan document. Drafters start blank. Share no draft or preference of your own: independence is the point.
+1. **Draft.** Dispatch `plan-drafter-anthropic`, `plan-drafter-openai`, and `plan-drafter-oddin` in ONE parallel task call with the same brief: goal, scope, out of scope, decisions agreed with the user, constraints, key code locations, and the 3-section layout from Plan document. Drafters start blank. Share no draft or preference of your own: independence is the point.
 2. **Blind.** Label the drafts A, B, C in random order. Strip model names and self-identifying text. One drafter fails: continue with two drafts. Fewer than two drafts: write the plan alone.
-3. **Judge.** Dispatch `plan-judge-opus`, `plan-judge-astra`, and `plan-judge-glm` in ONE parallel task call. Give each the brief and the blinded drafts, in a different order per judge (position bias).
+3. **Judge.** Dispatch `plan-judge-anthropic`, `plan-judge-openai`, and `plan-judge-oddin` in ONE parallel task call. Give each the brief and the blinded drafts, in a different order per judge (position bias).
 4. **Synthesize.** Tally the judges' scores: sum each draft's `total` from `scores` across judges. The top draft is the base. Merge in the `strongest_ideas` the judges flag from the other drafts when they fit. Drop the `flaws` the judges flag. You own the result. When drafts or judges disagree on a user-facing tradeoff (`disputed_decisions`), list it under open questions in section 1 with both positions.
 5. Run the critic review on the synthesized plan.
 
@@ -68,7 +68,7 @@ Run the council after the user agrees on the big picture. Skip it for a small ch
 
 Present the plan to the user only after both critics approve it.
 
-1. Dispatch `plan-critic-opus` and `plan-critic-astra` in parallel. Critics start blank: give each the full plan, the goal, and the decisions the user agreed to in the discussion.
+1. Dispatch `plan-critic-anthropic` and `plan-critic-openai` in parallel. Critics start blank: give each the full plan, the goal, and the decisions the user agreed to in the discussion.
 2. Resolve every `blocking` and `significant` finding: change the plan, or answer that critic with your reason. Send each changed plan to both critics.
 3. Done when both critics return the verdict `approve_as_is` on the same version of the plan.
 

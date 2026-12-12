@@ -1,5 +1,5 @@
 ---
-name: plan-drafter-fable
+name: plan-drafter-anthropic
 description: "Independent plan drafter. Writes a full implementation plan for a brief in the planning skill's 3-section layout, grounded in the code; several run in parallel and the parent merges the best."
 tools: read, grep, glob, ast_grep, web_search
 blocking: false

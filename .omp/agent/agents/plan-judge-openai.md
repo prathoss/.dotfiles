@@ -1,5 +1,5 @@
 ---
-name: plan-judge-opus
+name: plan-judge-openai
 description: "Blinded plan judge. Scores competing plan drafts 1-5 on a fixed rubric after verifying their claims against the code; returns a tallyable score table, ranking, ideas to merge, and flaws to drop."
 tools: read, grep, glob, ast_grep, web_search
 blocking: false

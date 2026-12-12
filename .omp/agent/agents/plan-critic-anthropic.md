@@ -1,5 +1,5 @@
 ---
-name: plan-critic-opus
+name: plan-critic-anthropic
 description: "Plan critic. Stress-tests a drafted implementation plan before it is presented or implemented; returns a verdict and severity-ranked findings, and converges with the parent over follow-up rounds."
 tools: read, grep, glob, ast_grep, web_search
 blocking: false
