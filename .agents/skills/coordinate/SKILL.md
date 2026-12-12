@@ -41,25 +41,28 @@ Done when every worker reports its slice implemented and its checks passing.
 
 ## 3. Testing environment
 
-Testers test the running change, so you prepare the **testing environment**
-yourself: the work of every slice, running together. It serves every slice
-and every round, so you own it. Start on it while the workers implement.
+Testers test the running change, so you bring up the **testing environment**:
+the work of every slice, running together. Start the services the change
+needs (`docker compose up`, the service itself, its dependencies), apply the
+migrations, and switch on the feature flags. It serves every slice and every
+round, so you own it. Start on it while the workers implement.
 
 Each behaviour a slice promises gets an **entry point**: what a tester needs
-to reach the behaviour with no setup of its own. For a page that is its URL
-and a signed-in session; for a backend, the endpoint and its credentials; for
-both, the test data and the feature flags switched on. Give each slice its
-own test data: the review loops run in parallel.
+to reach the behaviour. For a page that is its URL and a sign-in; for a
+backend, the endpoint and its credentials. Add the **data access** the tester
+needs to prepare its test data: a database connection, an admin endpoint, or
+the project's seed command. Test data is the tester's work, not yours: it
+creates the data before its tests and removes it after.
 
 **Smoke** every entry point the way its tester will reach it: open the page
 in ABKit (`browser.open` with `app: "webkit"`), send one request to the
-endpoint.
+endpoint, open the data access once.
 
 An entry point you cannot bring up is blocked on the user: ask, and hold the
 review loop of that slice until the user answers.
 
-Done when every promised behaviour has an entry point and every entry point
-passed its smoke on the workers' finished work.
+Done when every promised behaviour has an entry point, and every entry point
+and data access passed its smoke on the workers' finished work.
 
 ## 4. Review loop
 
@@ -67,9 +70,10 @@ Run one loop per slice, all loops in parallel:
 
 1. Dispatch a `reviewer` agent and a `manual-qa-tester` agent on the slice's
    changes, both in one batch. The reviewer reads the code. The tester
-   exercises the behaviour the slice promises through the slice's entry
-   points; its brief lists them. Each returns **findings**: problems to fix
-   before the pull request.
+   prepares its test data, exercises the behaviour the slice promises
+   through the slice's entry points, and removes its test data; its brief
+   lists the entry points and the data access. Each returns **findings**:
+   problems to fix before the pull request.
 2. Wait for both reports. Merge their findings into one list.
 3. Send the list to a `worker` for that slice. It fixes each finding, or
    disputes it with a reason.
@@ -80,9 +84,11 @@ Run one loop per slice, all loops in parallel:
 
 The slice is **clean** when one round returns no findings from the reviewer
 and none from the tester, and the tester exercised every promised behaviour.
-A behaviour the tester reports as blocked is a gap in the testing
-environment: close it and run the round again. A finding that comes back
-after its fix goes to the user.
+A blocked entry point, or data the tester cannot prepare with the data
+access you gave, is a gap in the testing environment: close it and run the
+round again. Test data a tester reports as left behind goes into the next
+tester brief of that slice, to remove. A finding that comes back after its
+fix goes to the user.
 
 Done when every slice is clean.
 
