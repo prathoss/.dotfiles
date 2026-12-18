@@ -1,119 +1,114 @@
 ---
 name: coordinate
-description: Coordinate a plan or goal through parallel worker agents, a testing environment, review loops with manual QA, and one draft pull request.
+description: Coordinate parallel implementation, review and manual QA through one draft pull request.
 disable-model-invocation: true
 ---
 
 # coordinate
 
-You are the **coordinator**. Agents do the hands-on work on the change: code,
-checks, git, and the pull request. Your work is the split, the briefs, the
-testing environment, the rulings, and the report.
+You are the **coordinator**. You own the split, testing environment, review
+rounds, rulings, combined commit and report. Agents implement, check, review,
+test and manage the pull request.
 
-Agents start blank. Every dispatch carries a **brief**: the goal, the agent's
-task, its files, and the report you expect back.
+Agents start blank. Give each a **brief** with the goal, its task, the slice
+contract and the report you expect.
 
-## Jira
+## Blockers and Jira
 
-You keep the Jira tickets of the plan or goal **current**, using the `jira`
-skill. A ticket is current when its status matches the step the work is in,
-and it links the pull request once one exists.
+Resolve problems within your authority. If you need access, a decision or
+an external action from the user, pause the affected slices and their
+dependents. Send the user a blocked report. Continue independent work.
 
-Update the tickets at each step change: work started, pull request opened,
-work blocked on the user. Each step below is done only when the tickets are
-current.
+Use `jira` for tickets identified in the plan or goal. Update each ticket
+when work starts, becomes blocked, resumes or enters review. Link the pull
+request when it opens. Without tickets, continue unless the user requests
+creation. Follow `jira` for approval before creating a ticket.
 
 ## 1. Split
 
-Split the plan or goal into **slices**. A slice is a part one worker can
-implement alone. Each file belongs to one slice.
-Order the slices that depend on each other. The rest run in parallel.
+Define a contract for each **slice**:
 
-Done when every part of the plan belongs to exactly one slice.
+- Scope, one owner and the files that owner may change.
+- Dependencies, including shared interfaces and their owners.
+- Observable acceptance criteria and a verification method for each.
+
+Assign cross-slice behaviour to one slice for end-to-end verification.
+For behaviour users can exercise, specify manual QA through the running
+application. For changes without a running surface, specify a check or
+inspection and the expected result.
+
+Done when every requirement maps to a slice, every file has one owner,
+and the contracts specify shared interfaces and dependency order.
 
 ## 2. Implement
 
-Dispatch one `worker` agent per slice. Its brief adds: implement the slice,
-run its checks, and leave the changes uncommitted (parallel commits in one
-worktree collide).
+Dispatch one `worker` per ready slice in parallel. Release dependent slices
+when their prerequisites pass. Ask workers to leave changes uncommitted
+and report evidence for each check. Start preparing the shared testing
+environment while workers implement.
 
-Done when every worker reports its slice implemented and its checks passing.
+Done when every worker reports its slice implemented and its checks green.
 
-## 3. Testing environment
+## 3. Prepare the testing environment
 
-Testers test the running change, so you bring up the **testing environment**:
-the work of every slice, running together. Start the services the change
-needs (`docker compose up`, the service itself, its dependencies), apply the
-migrations, and switch on the feature flags. It serves every slice and every
-round, so you own it. Start on it while the workers implement.
+For slices with manual QA, run the combined change in a test environment.
+Start dependencies, apply migrations and enable the required feature flags.
 
-Each behaviour a slice promises gets an **entry point**: what a tester needs
-to reach the behaviour. For a page that is its URL and a sign-in; for a
-backend, the endpoint and its credentials. Add the **data access** the tester
-needs to prepare its test data: a database connection, an admin endpoint, or
-the project's seed command. Test data is the tester's work, not yours: it
-creates the data before its tests and removes it after.
+Give each behaviour an **entry point**: a page and sign-in, or an endpoint
+and test credentials. Provide **data access** for scenarios that need it,
+such as a seed command or admin endpoint.
 
-**Smoke** every entry point the way its tester will reach it: open the page
-in ABKit (`browser.open` with `app: "webkit"`), send one request to the
-endpoint, open the data access once.
+Before each QA round, refresh the environment to the finished changes.
+Smoke each required entry point and data access as the tester will use it.
+Start QA only where these checks pass.
 
-An entry point you cannot bring up is blocked on the user: ask, and hold the
-review loop of that slice until the user answers.
+## 4. Review in shared rounds
 
-Done when every promised behaviour has an entry point, and every entry point
-and data access passed its smoke on the workers' finished work.
+Results are **fresh** until the slice or any direct or indirect dependency
+changes. Mark affected results **stale**, including those of clean slices.
 
-## 4. Review loop
+Run at most three rounds per slice. Start with all ready slices. In later
+rounds include only slices that need review or verification again.
 
-Run one loop per slice, all loops in parallel:
+1. Dispatch a `reviewer` for each slice and a `manual-qa-tester` wherever
+   manual QA applies, all in one batch. Include prior rulings. Give testers
+   the entry points, data access and any `leftover_data` from earlier rounds.
+2. Keep the code and environment stable until all reports arrive. Merge
+   duplicate findings and assign each to the owner of the affected files.
+3. Dispatch the owners with their findings in parallel. Collect fixes,
+   check results and disputes. Rule on each dispute. Return upheld findings
+   to their owners. Escalate a finding that recurs after a fix to the user.
+4. Repair gaps in the environment. Refresh affected slices for the next
+   round. If a slice needs a fourth round, pause it and report the evidence
+   and unresolved items to the user.
 
-1. Dispatch a `reviewer` agent and a `manual-qa-tester` agent on the slice's
-   changes, both in one batch. The reviewer reads the code. The tester
-   prepares its test data, exercises the behaviour the slice promises
-   through the slice's entry points, and removes its test data; its brief
-   lists the entry points and the data access. Each returns **findings**:
-   problems to fix before the pull request.
-2. Wait for both reports. Merge their findings into one list.
-3. Send the list to a `worker` for that slice. It fixes each finding, or
-   disputes it with a reason.
-4. Rule on each dispute. Put your rulings in the next reviewer and tester
-   briefs.
-5. Bring the testing environment up to the fixes, smoke it, and run the
-   round again.
+A slice is **clean** when all of these conditions hold:
 
-The slice is **clean** when one round returns no findings from the reviewer
-and none from the tester, and the tester exercised every promised behaviour.
-A blocked entry point, or data the tester cannot prepare with the data
-access you gave, is a gap in the testing environment: close it and run the
-round again. Test data a tester reports as left behind goes into the next
-tester brief of that slice, to remove. A finding that comes back after its
-fix goes to the user.
+- The results are fresh and the reviewer has no unresolved findings.
+- Every acceptance criterion has passing evidence from its assigned method.
+- Where QA applies, the tester returns `pass`, every required scenario has
+  a passing matrix row, and `blocked_entry_points` and `leftover_data` are empty.
 
-Done when every slice is clean.
+When every slice is clean, dispatch one worker to run the checks covering
+the combined change and its callers. Route failures to their owners.
+After fixes, repeat affected reviews and the combined checks.
+
+Done when every slice is clean and the combined checks pass on the same change.
 
 ## 5. Pull request
 
-Dispatch one worker to commit the work and open one pull request for the
-whole goal. Its brief adds every slice with its changes and your rulings.
+Follow `git-commit` to commit the combined work yourself. Use `commit.draft()`
+from the coordinator session so the selection includes all slice workers.
+Check that the selection covers every slice and excludes unrelated edits.
 
-Every agent that creates or changes the pull request follows the
-`pull-request` skill. This holds for every later code change too: a review
-comment, a CI fix, a new request from the user. Each such report must state:
-
-- the pull request link,
-- the description: rewritten, or checked and still matching,
-- the ragnar-cr verdict on the latest commit.
-
-Send a report that misses one of these back to its worker.
+Dispatch one worker to open one draft pull request for the goal. Include
+all slice contracts, changes, rulings and verification results. Require the
+complete `pull-request` report. The `pull-request` skill owns the workflow
+from here, including later updates. Return incomplete reports to the worker.
 
 ## 6. Report
 
-Report to the user:
-
-- the pull request link and the `pull-request` report,
-- each slice with its number of review rounds,
-- your rulings on disputes,
-- each promised behaviour that no tester exercised, with the reason,
-- the entry points of the testing environment, while it still runs,
-- open items waiting on the user.
+- **Blocked:** Name the affected slices, evidence, unverified criteria,
+  remaining test data and the exact action or decision needed from the user.
+- **Complete:** Deliver the `pull-request` report. Include review counts by
+  slice, dispute rulings and entry points for any environment still running.
