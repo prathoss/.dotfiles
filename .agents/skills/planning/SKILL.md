@@ -1,13 +1,26 @@
 ---
 name: planning
-description: Use in plan mode or whenever writing an implementation plan. Defines how to discuss the design with the user, the required 3-section plan layout, the council of drafters and judges that produces the plan, and the critic review that gates presenting it.
+description: Use in plan mode or when writing an implementation plan.
 ---
 
 # Planning
 
+## Workflow
+
+1. **Ground.** Read the code the change touches, its callers, its consumers, its tests, and its documentation. You SHOULD delegate the exploration; you own the conclusions. Done when you can state current behavior, desired behavior, and which boundaries (interfaces, services, data stores) change.
+2. **Discuss** with the user, per [Discussion](#discussion). Done when every unresolved question about observable behavior, interfaces, integration, ownership, compatibility, or rollout has the user's agreement, or an earlier decision from this conversation. Those earlier decisions count; do not reopen them. Decide internals yourself.
+3. **Design.** Answer the [Design](#design) questions. Done when each has an answer.
+4. **Draft** the plan in the [Plan document](#plan-document) layout. When the change spans multiple modules, or changes an interface or data store, run the council in [COUNCIL.md](COUNCIL.md), unless the user opted out. Otherwise draft it yourself. Done when you hold one candidate plan.
+5. **Critic review** per [Critic review](#critic-review). Done when both critics approve the same version, or the review halts.
+6. **Present** the approved plan to the user.
+
+### Shared brief
+
+Council members get this brief; so does any delegate. One place defines it: the goal, scope, out of scope, decisions agreed with the user, constraints, key code locations, and the 3-section layout from [Plan document](#plan-document). The council adds a scouted Context section to it.
+
 ## Discussion
 
-Discuss with the user before you write the plan. Talk only about interfaces and integration:
+Talk only about interfaces and integration:
 
 - New or changed APIs, endpoints, messages, events, and their contracts.
 - Which services call which, sync or async, and failure handling between them.
@@ -19,6 +32,15 @@ Do not ask the user about implementation details. Decide them yourself.
 Ask short, concrete questions. Offer options with tradeoffs and a recommendation. Get the user to agree on the big picture before you write sections 2 and 3.
 
 When you discuss integrations (service calls, data flow, data stores), show them in a mermaid diagram. Each diagram MUST have at most 10 nodes. Split larger flows into several diagrams.
+
+## Design
+
+Before you fix the approach, answer two questions:
+
+- **Preparatory refactoring**: would reshaping existing code first make this change simpler or safer?
+- **Design pattern**: does a known pattern fit the problem, or does the code already use one here?
+
+Use a refactoring or pattern only when you can name how it makes this change simpler or safer. Otherwise make the direct change.
 
 ## Plan document
 
@@ -32,44 +54,43 @@ The big picture. Keep it short and easy to scan.
 - Interfaces and APIs: signatures, request/response shapes, events.
 - Service calls and data flow between components. Use a diagram when it helps.
 - Data stores: which ones, how they are used, schema changes.
+- Design: each refactoring or design pattern the plan uses, by name, with the reason. Write "direct change" with one line of reason when the plan uses none.
 - Integration risks and open questions.
 
-No implementation details here.
+Design choices appear by name and reason only. The how belongs in section 2.
 
 ### 2. Implementation notes
 
 For the implementer.
 
 - Files, modules, and functions to add or change.
-- Order of steps and dependencies between them.
+- Order of steps and dependencies between them. Refactoring steps come first, as their own steps.
+- **PR split:** Group the steps into proposed PRs in merge order. Prefer several small PRs over one large PR. Estimate each PR's size in lines changed (additions plus deletions). Aim for 1,000 lines or fewer per PR. For each larger PR, explain why keeping the changes together is better than splitting them.
+- A check and its expected outcome for every step.
+- A rollback for every migration, irreversible operation, and deployment-order dependency.
 - Key algorithms, edge cases, error handling, config.
 - Reuse of existing code and patterns.
+- When the council ran: each walkthrough question with its answer, at the step it affects.
 
 ### 3. Verification
 
 How to prove the change works.
 
-- Tests to add or update, and at which seams.
+- A scenario for every user-visible requirement.
+- Tests to add or update, and at which seams. Existing tests stay green after each refactoring step.
 - Smoke runs: commands, requests, or scenarios to execute, with expected results.
 - Checks for data stores (queries, migrations) and integrations (calls between services).
 - Done criteria.
 
-## Council
-
-Run the council after the user agrees on the big picture. Skip it for a small change (one module, no interface or data-store change) or when the user says to skip; then write the plan alone.
-
-1. **Draft.** Dispatch `plan-drafter-anthropic`, `plan-drafter-openai`, and `plan-drafter-oddin` in ONE parallel task call with the same brief: goal, scope, out of scope, decisions agreed with the user, constraints, key code locations, and the 3-section layout from Plan document. Drafters start blank. Share no draft or preference of your own: independence is the point.
-2. **Blind.** Label the drafts A, B, C in random order. Strip model names and self-identifying text. One drafter fails: continue with two drafts. Fewer than two drafts: write the plan alone.
-3. **Judge.** Dispatch `plan-judge-anthropic`, `plan-judge-openai`, and `plan-judge-oddin` in ONE parallel task call. Give each the brief and the blinded drafts, in a different order per judge (position bias).
-4. **Synthesize.** Tally the judges' scores: sum each draft's `total` from `scores` across judges. The top draft is the base. Merge in the `strongest_ideas` the judges flag from the other drafts when they fit. Drop the `flaws` the judges flag. You own the result. When drafts or judges disagree on a user-facing tradeoff (`disputed_decisions`), list it under open questions in section 1 with both positions.
-5. Run the critic review on the synthesized plan.
-
 ## Critic review
 
-Present the plan to the user only after both critics approve it.
+1. Dispatch `plan-critic-anthropic` and `plan-critic-openai` in parallel. Critics start blank: give each the full plan, the goal, and the decisions the user agreed to.
+2. Resolve every `blocking` and `significant` finding: change the plan, or answer that critic with your reason. A critic that returns `cannot_assess`: supply the missing context and ask again. Send each changed plan to both critics.
+3. Done when both critics return `approve_as_is` on the same version of the plan.
 
-1. Dispatch `plan-critic-anthropic` and `plan-critic-openai` in parallel. Critics start blank: give each the full plan, the goal, and the decisions the user agreed to in the discussion.
-2. Resolve every `blocking` and `significant` finding: change the plan, or answer that critic with your reason. Send each changed plan to both critics.
-3. Done when both critics return the verdict `approve_as_is` on the same version of the plan.
+Review runs at most two rounds. Agreed decisions stay fixed:
 
-The user's decisions are fixed. A critic that disputes one, or a finding still open after two rounds, is a tradeoff for the user: list it under open questions in section 1 with both positions, then present the plan.
+- **Tradeoff.** A critic disputes an agreed decision, or a finding is a real tradeoff: ask the user, giving each position and your recommendation. Fold the answer into the plan and repeat the review.
+- **Blocked.** After two rounds a `blocking` finding is open, or a critic still returns `cannot_assess`: halt and report the blocker, the evidence missing, and what you tried.
+
+Present a plan as approved only after step 3. A plan shown without approval is labeled unapproved.
