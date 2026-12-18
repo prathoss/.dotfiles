@@ -47,12 +47,24 @@ acli jira workitem view <issue key> --json --fields '*all,-description'
 
 Creating an issue is a mutating operation. Before creating:
 
-1. Collect the project, issue type, summary, component, and
+1. Check for duplicates: search the project with JQL for existing
+   tickets describing the same thing the user wants to do. Use a
+   keyword search on the summary, for example:
+
+   ```bash
+   acli jira workitem search --jql 'project = TRADING AND summary ~ "<keywords from the description>"' --fields "key,summary,status" --limit 20
+   ```
+
+   If a matching ticket exists, show it to the user (key and
+   summary) and ask whether to reuse or link it instead of creating a
+   new one. Continue creating only when no duplicate exists or the
+   user confirms the new ticket is needed.
+2. Collect the project, issue type, summary, component, and
    description.
-2. Write the description as rich Atlassian Document Format (ADF).
-3. Show the planned issue details.
-4. Ask for explicit confirmation.
-5. Create only after confirmation.
+3. Write the description as rich Atlassian Document Format (ADF).
+4. Show the planned issue details.
+5. Ask for explicit confirmation.
+6. Create only after confirmation.
 
 Use JSON through stdin. Do not create an issue.json file.
 
