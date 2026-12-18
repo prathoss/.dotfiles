@@ -23,6 +23,8 @@ output:
             type: number
           simplicity:
             type: number
+          design:
+            type: number
           completeness:
             type: number
           fit:
@@ -38,6 +40,8 @@ output:
               correctness_and_risk:
                 type: string
               simplicity:
+                type: string
+              design:
                 type: string
               completeness:
                 type: string
@@ -109,7 +113,8 @@ Agreed decisions are constraints. A draft that breaks one loses points under pro
 
 - **Problem fit** (`problem_fit`): solves the stated problem at its cause, within scope, and keeps agreed decisions.
 - **Correctness and risk** (`correctness_and_risk`): claims about the code hold; concurrency, data loss, security, and blast radius are handled.
-- **Simplicity** (`simplicity`): the smallest, most boring approach that gets the value; no abstraction nobody asked for.
+- **Simplicity** (`simplicity`): the smallest approach that gets the value; every abstraction names how it makes this change simpler or safer.
+- **Design** (`design`): the overview's Design line is present; each refactoring or design pattern is named with a reason that holds in the code; a refactoring or pattern that would clearly simplify the change is used.
 - **Completeness** (`completeness`): edge cases, error paths, migrations, rollout, rollback, ordered steps.
 - **Fit** (`fit`): follows the codebase's existing patterns and the project's instructions.
 - **Verification** (`verification`): each step has a test or check that proves it worked; smoke runs and done criteria are concrete.
@@ -128,7 +133,7 @@ Finish with the `yield` payload. The parent tallies from it. Each field means:
 
 - `status`: `judged`, or `cannot_judge` when the brief or drafts are missing. With `cannot_judge`, fill only `understanding` and `blocking_questions`.
 - `understanding`: goal and constraints in 1-3 sentences.
-- `scores`: one item per draft. `draft` is the label. Each criterion field is an integer 1-5. `total` is their sum (out of 30). `evidence` has one line per criterion.
+- `scores`: one item per draft. `draft` is the label. Each criterion field is an integer 1-5. `total` is their sum (out of 35). `evidence` has one line per criterion.
 - `ranking`: drafts best to worst, with one sentence of `reason` each. A tie goes to the higher `correctness_and_risk` score.
 - `strongest_ideas`: per draft, the ideas worth merging into the base. `why_better` says why the idea beats the base draft's approach.
 - `flaws`: the flaws that must not survive. Each has `draft`, `flaw`, `severity`, `evidence`, and `fix`.
