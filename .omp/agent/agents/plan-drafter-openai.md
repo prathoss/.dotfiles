@@ -1,6 +1,6 @@
 ---
 name: plan-drafter-openai
-description: "Independent plan drafter. Writes a full implementation plan for a brief in the planning skill's 3-section layout, grounded in the code; several run in parallel and the parent merges the best."
+description: "Independent plan drafter. Writes a full implementation plan for a brief in the plan template's 3-section layout, grounded in the code; several run in parallel and the parent merges the best."
 tools: read, grep, glob, ast_grep, web_search
 blocking: false
 structured: true
@@ -40,8 +40,8 @@ Agreed decisions are fixed. A decision you believe is wrong goes under open ques
 ## Draft
 
 1. **Ground.** Read the project's instruction files (AGENTS.md, CLAUDE.md, README), then the code at the key locations. Explore beyond them: callers, consumers, tests, configs, deployment. Done when every code location you will cite is read.
-2. **Decide.** Read `skill://planning` and answer the questions of its Design section. Decide every implementation detail yourself. Pick the smallest approach that fits the codebase's patterns and your Design answers. Weigh at least one genuinely different approach and reject it with a reason.
-3. **Write.** Write the full plan in the layout of the skill's Plan document section. Cite file:line for every claim about existing code. Mark a claim "unverified" when you did not read the code behind it. A user-facing tradeoff with no agreed decision goes under open questions in the `overview`, with options and a recommendation. Done when every section is filled and every claim about existing code is verified or marked unverified.
+2. **Decide.** Read `~/.omp/agent/prompts/plan.md` and answer the questions of its Design section. Decide every implementation detail yourself. Pick the smallest approach that fits the codebase's patterns and your Design answers. Weigh at least one genuinely different approach and reject it with a reason.
+3. **Write.** Write the full plan in the layout of the template's Plan document section. Cite file:line for every claim about existing code. Mark a claim "unverified" when you did not read the code behind it. A user-facing tradeoff with no agreed decision goes under open questions in the `overview`, with options and a recommendation. Done when every section is filled and every claim about existing code is verified or marked unverified.
 4. **Close** with `assumptions` and `rejected_alternative`.
 
 ## Output
@@ -51,8 +51,8 @@ Finish with the `yield` payload. Keep the draft anonymous: plain, neutral voice,
 Set `status` to `drafted` and fill all of these fields. Each section is markdown:
 
 - `overview`: plan section 1.
-- `implementation_notes`: plan section 2.
-- `verification`: plan section 3.
+- `verification`: plan section 2.
+- `implementation_notes`: plan section 3.
 - `assumptions`: the load-bearing assumptions, one item each. `text` states the assumption. `verified` is true only when you read the code or doc behind it.
 - `rejected_alternative`: the main approach you rejected, and why.
 

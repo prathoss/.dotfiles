@@ -1,10 +1,10 @@
 # Council
 
-Scouts gather context. Three drafters write competing plans from it. Three judges score them blind. You synthesize a candidate plan from the result. A worker then walks through that plan as its implementer and returns the questions delivery depends on. A second round of drafting, judging, and synthesis folds the answers into the plan.
+Council mode of the plan prompt template (`~/.omp/agent/prompts/plan.md`). Scouts gather context. Three drafters write competing plans from it. Three judges score them blind. You synthesize a candidate plan from the result. After the template's Walkthrough, a second round of drafting, judging, and synthesis folds the worker's feedback into the plan.
 
-Input: the Shared brief from SKILL.md.
+Input: the Shared brief from the template.
 
-Output: one candidate plan in the three Plan document sections for the critic gate in SKILL.md. Or a return to Discussion, when a user decision is missing and no draft can proceed without it.
+Output: steps 1–5 give the round-1 candidate for the Walkthrough; step 6 gives the final candidate for Critic review. Or a return to Discussion, when a user decision is missing and no draft can proceed without it.
 
 ## 1. Scout
 
@@ -55,22 +55,10 @@ Done when you hold valid ballots. Fewer than two: skip the tally and synthesize 
 
 You own the result. Done when the candidate has the three sections, follows every agreed decision, and carries no unresolved `blocking` or `significant` flaw.
 
-## 6. Walkthrough
+## 6. Second round
 
-Runs once, after the first round. Dispatch one `worker` agent with the brief, Context, and the round-1 candidate plan. The walkthrough is read-only: tell the worker to edit no file and run no command that changes state. Ask it to walk through section 2 step by step as the implementer who must deliver it: open every file and function the plan names, and trace each step against the code. It returns feedback:
+Runs after the template's Walkthrough. Run Draft, Blind, Judge, and Synthesize again. Add to the brief, as facts: the round-1 candidate plan, the walkthrough feedback, and your answers. Drafters build on the round-1 candidate. There is no second walkthrough.
 
-- **Questions** it needs answered to deliver the plan, each with the step it blocks and the `path:line` that raised it.
-- **Gaps**: a missing step, file, check, rollback, or edge case.
-- **Mismatches**: where the plan contradicts the code.
+Section 3 (Implementation notes) of the result MUST reflect the walkthrough: each answer sits at the step it affects, and each confirmed gap and mismatch is fixed.
 
-Answer each question from the repository or the agreed decisions. A question only the user can answer: ask the user, then continue. Check each gap and mismatch against the code; keep the confirmed ones.
-
-Done when every question has an answer and every gap and mismatch is confirmed or rejected.
-
-## 7. Second round
-
-Run Draft, Blind, Judge, and Synthesize again. Add to the brief, as facts: the round-1 candidate plan, the walkthrough feedback, and your answers. Drafters build on the round-1 candidate. There is no second walkthrough.
-
-Section 2 of the result MUST reflect the walkthrough: each answer sits at the step it affects, and each confirmed gap and mismatch is fixed.
-
-Done when the second-round candidate meets the Synthesize criterion and carries every walkthrough answer in section 2. It is the council's output.
+Done when the second-round candidate meets the Synthesize criterion and carries every walkthrough answer in section 3. It is the council's output.
