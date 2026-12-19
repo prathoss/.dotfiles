@@ -1,6 +1,6 @@
 ---
 name: planning-council
-description: Council mode of the /planning command; competing drafters, blind judges, and your synthesis produce one candidate plan.
+description: Council of the /council-planning command; competing drafters, blind judges, and your synthesis produce one candidate plan.
 hide: true
 ---
 
@@ -8,7 +8,7 @@ hide: true
 
 The council turns one brief into one candidate plan through **independent** drafts and **blind** scoring. Independence gives you different approaches to choose from. Blindness keeps the score on the content, not on the model that wrote it. You are the **chair**: you write the brief, run each round, tally the votes, and own the plan that comes out.
 
-Input: the Shared brief from the `/planning` command, and the agreed decisions from its Discussion step.
+Input: the Shared brief from the `/council-planning` command, and the agreed decisions from its Discussion step.
 
 Output, round 1: one candidate plan in the 3-section layout, for the Walkthrough. Output, round 2: the final candidate, for Critic review.
 

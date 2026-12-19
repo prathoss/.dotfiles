@@ -1,6 +1,6 @@
 ---
 name: plan-critic-review
-description: Critic review gate of the /planning command; two critics approve the plan before it is presented.
+description: Critic review gate of the /planning and /council-planning commands; two critics approve the plan before it is presented.
 hide: true
 ---
 
