@@ -12,10 +12,6 @@ Use `task` to spawn a fresh instance of each `review-*` and `plan-judge-*` agent
 assignment, including retries and follow-up reviews. Send the full brief to the new instance
 instead of messaging a previous one.
 
-## Planning
-
-In plan mode, or when writing an implementation plan, read and follow `~/.omp/agent/commands/planning.md` first, in single mode unless I ask for the council.
-
 ## Pull requests
 
 Read `skill://pull-request` BEFORE you run any of these, on every branch, even for a one-line change:
