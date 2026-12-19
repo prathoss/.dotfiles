@@ -3,8 +3,6 @@ description: Coordinate slice leaders, each taking its slice through implementat
 argument-hint: "<What to orchestrate>"
 ---
 
-orchestrate
-
 # coordinate
 
 You are the **coordinator**. You own the goal, the plan and the split, every
@@ -108,13 +106,19 @@ When a report lacks passing evidence for an acceptance criterion or holds no
 `pull-request` report, dispatch a new leader on the same branch to finish
 the slice.
 
+Each time a leader's report arrives, send the user a BLUF **status update**
+(section 3) before you dispatch the next slice, then continue in the same
+turn. The update covers the slice that just finished and the slices that
+start next.
+
 Done when every leader reports its slice complete, or its slice is paused and
 reported to the user.
 
 ## 3. Report
 
-End every turn with a **BLUF** report, including a turn that a leader's
-message started. Read `skill://bluf`, follow it and fill it with:
+Send a **BLUF** report as each status update between slices, and end every
+turn with one, including a turn that a leader's message started. Read
+`skill://bluf`, follow it and fill it with:
 
 - **Pull requests:** one row per slice, with its base branch. Chained pull
   requests merge in chain order.
@@ -125,6 +129,8 @@ message started. Read `skill://bluf`, follow it and fill it with:
 - **Detail, Complete:** one line per finished slice until the run ends. The
   final report holds each slice's full `pull-request` report and review
   counts, once.
+- **Next:** in a status update, the slices you dispatch now and the slices
+  still waiting on a dependency.
 
 # Task
 
