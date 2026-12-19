@@ -1,8 +1,6 @@
 ---
-name: goal-definition
-description: "Use when defining or refining a goal (end result + acceptance criteria) before planning; not for writing the plan itself."
-hide: true
-disable-model-invocation: true
+description: Define a goal (end result and acceptance criteria) with the user before planning.
+argument-hint: "<what the goal is about>"
 ---
 
 # Goal Definition
@@ -50,9 +48,11 @@ Before drafting, actively test the alignment. Do not just ask "looks good?".
 
 Ask **one probe per turn**. Wait for the answer. Update your understanding before the next probe.
 
+Ask each probe **neutrally**: keep your expected answer to yourself, so the user answers from their own view. With each probe, state the reason you ask it: the finding, gap, or ambiguity that raised it (for example, "the code only handles new users at `signup.ts:40`").
+
 - **Playback**: summarise the goal in plain words, as you would explain it to a new teammate. Ask the user to correct it.
 - **Scenario probes**: give one concrete scenario and ask "is the goal met?". Use 2–4 scenarios in total, one by one. Include at least one borderline case. Example: "Feature works, but only for new users. Done or not?"
-- **Out-of-scope probes**: name one tempting extra and confirm it is out. Repeat for 1–2 extras.
+- **Out-of-scope probes**: name one tempting extra and ask whether it is in or out. Repeat for 1–2 extras.
 - **Unresolved items**: go through open questions and assumptions one by one; ask the user to confirm, change, or defer each.
 
 Run the full sequence above at least once. A **surprise** is any answer that differs from what you expected or changes the goal. After a surprise, update your understanding and add a new probe for the changed part. Stop only when the full sequence is done and the last round of probes brought no surprises.
@@ -113,3 +113,9 @@ Bad: "Refactor the auth module." → Good: "All existing auth tests pass and log
 ## Notes for planning
 - <Context or "how" ideas raised during discussion. Not binding.>
 ```
+
+# Task
+
+Define the goal for:
+
+$@
