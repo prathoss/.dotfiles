@@ -40,7 +40,7 @@ Agreed decisions are fixed. A decision you believe is wrong goes under open ques
 ## Draft
 
 1. **Ground.** Read the project's instruction files (AGENTS.md, CLAUDE.md, README), then the code at the key locations. Explore beyond them: callers, consumers, tests, configs, deployment. Done when every code location you will cite is read.
-2. **Decide.** Read `~/.omp/agent/prompts/planning.md` and answer the questions of its Design section. Decide every implementation detail yourself. Pick the smallest approach that fits the codebase's patterns and your Design answers. Weigh at least one genuinely different approach and reject it with a reason.
+2. **Decide.** Read `~/.omp/agent/commands/planning.md` and answer the questions of its Design section. Decide every implementation detail yourself. Pick the smallest approach that fits the codebase's patterns and your Design answers. Weigh at least one genuinely different approach and reject it with a reason.
 3. **Write.** Write the full plan in the layout of the template's Plan document section. Cite file:line for every claim about existing code. Mark a claim "unverified" when you did not read the code behind it. A user-facing tradeoff with no agreed decision goes under open questions in the `overview`, with options and a recommendation. Done when every section is filled and every claim about existing code is verified or marked unverified.
 4. **Close** with `assumptions` and `rejected_alternative`.
 
