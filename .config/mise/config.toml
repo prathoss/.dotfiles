@@ -57,7 +57,6 @@ fish = "activate"
 "~/.omp/agent/agents" = { mode = "symlink" }
 "~/.omp/agent/config.yml" = { mode = "symlink" }
 "~/.omp/agent/models.yml" = { mode = "copy" }
-"~/.omp/agent/planning" = { mode = "symlink" }
 "~/.omp/agent/prompts" = { mode = "symlink" }
 "~/.pi/agent/APPEND_SYSTEM.md" = { mode = "symlink" }
 "~/.pi/agent/extensions/built_in_tools.ts" = { mode = "symlink" }
