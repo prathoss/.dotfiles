@@ -31,6 +31,7 @@ CI_STATUS=""
 VERDICT=""
 VERDICT_RISK=""
 VERDICT_COMMIT=""
+LAST_WAIT_MSG=""
 
 die() {
   printf 'merge-train: ERROR %s\n' "$*"
@@ -43,6 +44,13 @@ usage() {
 
 log() {
   printf '[%s] %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$*" >&2
+}
+
+# Logs a waiting state once; repeats of the same state stay silent.
+log_wait() {
+  [[ $* == "$LAST_WAIT_MSG" ]] && return 0
+  LAST_WAIT_MSG=$*
+  log "$*"
 }
 
 finish_done() {
@@ -446,7 +454,7 @@ handle_pr() {
       finish_conflict "$pr" "$after_sha" "conflicts with base $base_ref"
     fi
     if [[ $mergeable == UNKNOWN ]]; then
-      log "mergeability for PR #$pr is UNKNOWN; re-reading"
+      log_wait "mergeability for PR #$pr is UNKNOWN; re-reading"
       sleep_short
       continue
     fi
@@ -471,14 +479,14 @@ handle_pr() {
         finish_stopped "$pr" "CI checks failing"
         ;;
       pending)
-        log "CI checks pending for PR #$pr; waiting"
+        log_wait "CI checks pending for PR #$pr; waiting"
         sleep_poll
         continue
         ;;
     esac
 
     if [[ $VERDICT_RISK == HIGH-RISK ]]; then
-      log "PR #$pr is HIGH-RISK; waiting for the user to merge it"
+      log_wait "PR #$pr is HIGH-RISK; waiting for the user to merge it"
       sleep_poll
       continue
     fi
@@ -498,7 +506,7 @@ handle_pr() {
     fi
 
     if (( merge_requested == 1 )); then
-      log "waiting for PR #$pr to merge"
+      log_wait "waiting for PR #$pr to merge"
       sleep_poll
       continue
     fi
@@ -534,12 +542,12 @@ handle_pr() {
         continue
         ;;
       BLOCKED)
-        log "PR #$pr is BLOCKED; waiting"
+        log_wait "PR #$pr is BLOCKED; waiting"
         sleep_poll
         continue
         ;;
       *)
-        log "PR #$pr merge state is $merge_state; waiting"
+        log_wait "PR #$pr merge state is $merge_state; waiting"
         sleep_poll
         continue
         ;;
