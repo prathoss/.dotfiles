@@ -19,6 +19,19 @@ Success = the user and the agent describe the goal the same way. Reach it throug
 - Never invent requirements. Anything the agent assumes goes under Assumptions until the user confirms it.
 - Do not finish until the user explicitly approves the final goal.
 
+## Fact-check the user
+
+Treat what the user says as a **claim**, in every step, including answers to your probes. Check it against the code, docs, tickets, or data before you build on it.
+
+- **Factual claim** (how something works, what exists, what a limit is): check that it is true.
+- **Proposal or requirement**: check that it fits the conventions and patterns already established in the codebase and its docs.
+
+Raise a **conflict** at the start of your next reply, before any new question: what the user said, what you found with its location (`path:line`, doc, or ticket), and why it matters for the goal. Then ask how to resolve it. The user may knowingly break a convention; record that decision under Constraints.
+
+If you cannot check a claim, say so and list it under Assumptions as (unconfirmed).
+
+Intent and priorities are the user's to decide; take them as given.
+
 ## Process
 
 ### 1. Capture intent
@@ -59,7 +72,7 @@ Run the full sequence above at least once. A **surprise** is any answer that dif
 
 ### 5. Draft the goal
 
-Write the draft using the template below. Show it to the user. If the user changes it, go back to step 4 for the changed parts.
+Start the draft when every claim the goal rests on is verified, resolved with the user, or listed as (unconfirmed). Write it using the template below. Show it to the user. If the user changes it, go back to step 4 for the changed parts.
 
 ### 6. Finalize
 
