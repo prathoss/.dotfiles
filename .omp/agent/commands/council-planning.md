@@ -13,7 +13,8 @@ argument-hint: "<what to plan>"
 5. **Walkthrough** per `skill://plan-walkthrough`. Done when every question has an answer and every gap and mismatch is confirmed or rejected.
 6. **Revise.** Run council round 2. Done when section 3 carries each walkthrough answer at the step it affects, and each confirmed gap and mismatch is fixed.
 7. **Critic review** per `skill://plan-critic-review`. Done when both critics approve the same version, or the review halts.
-8. **Present** the approved plan to the user.
+8. **Save** the full plan to `.omp/PLAN.md` at the repository root (`git rev-parse --show-toplevel`; outside a repository, the working directory), or to a path the user gives. Create `.omp` if it is missing. If a plan file from earlier work exists there, ask before overwriting. A plan the critics did not approve is labeled unapproved at the top of the file. Done when the file holds the same version you present.
+9. **Present** the plan to the user, with the file path. When the plan changes after this, update the file too.
 
 ### Shared brief
 

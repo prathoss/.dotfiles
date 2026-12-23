@@ -77,7 +77,7 @@ Start the draft when every claim the goal rests on is verified, resolved with th
 ### 6. Finalize
 
 - Get explicit approval ("approved", "yes, final", etc.).
-- Save the goal to a file. Default: `GOAL.md` in the project root, or a path the user gives. If a goal file already exists, ask before overwriting.
+- Save the goal to `.omp/GOAL.md` at the repository root (`git rev-parse --show-toplevel`; outside a repository, the working directory), or to a path the user gives. Create `.omp` if it is missing. If a goal file from earlier work exists there, ask before overwriting.
 - Tell the user the path, so planning can use it.
 
 ## Acceptance criteria quality bar
