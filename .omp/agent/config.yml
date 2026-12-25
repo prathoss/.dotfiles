@@ -26,6 +26,16 @@ composer:
   shape: band
   tokenRate: true
   providerIcon: true
+  bar:
+    - mode
+    - path
+    - git
+    - pr
+    - collab
+    - stream
+    - cost
+    - cache
+    - cache_hit
 theme:
   dark: titanium
 setupVersion: 3
@@ -37,15 +47,24 @@ astGrep:
 github:
   enabled: true
 task:
+  agentSoftRequestBudget:
+    manual-qa-tester: 400
+    leader: 400
+    worker: 400
+  isolation:
+    enabled: true
+    apply: false
   eager: always
   enableEffort: false
+  maxRecursionDepth: 2
   agentModelOverrides:
     reviewer: "@reviewer"
     worker: "@worker"
+    leader: "@leader"
     delivery-coordinator: "@coordinator"
     mimir: "@worker"
     scout: "@smol"
-    task: "@default"
+    task: "@good_worker"
     manual-qa-tester: "@tester"
     plan-critic-anthropic: "@critic_anthropic"
     plan-critic-openai: "@critic_openai"
@@ -55,10 +74,12 @@ task:
     plan-judge-anthropic: "@judge_anthropic"
     plan-judge-openai: "@judge_openai"
     plan-judge-oddin: "@judge_oddin"
-    review-ux: "@reviewer"
+    review-ux: "@fast_reviewer"
     review-simplicity: "@reviewer"
     review-edge-cases: "@reviewer"
-    review-security: "@reviewer"
+    review-security: "@fast_reviewer"
+    review-docs: "@fast_reviewer"
+    sonic: "@smol"
   agentAdvisor:
     worker: "@advisor"
 advisor:
@@ -105,6 +126,15 @@ retry:
     reviewer:
       - openai-codex/gpt-6.2-sol
       - oddin/mimo-v2.6-pro:medium
+compaction:
+  methodOrder:
+    - remote
+    - handoff
+    - snapcompact
+    - shake
+    - soft
+  modelThresholds:
+    oddin/deepseek-v4.1-flash: f220000
 disabledProviders:
   - amazon-bedrock
   - bedrock-mantle
@@ -124,6 +154,7 @@ claudeResets:
   autoRedeemFable: "yes"
 plan:
   autosave: true
+  enabled: false
 debug:
   enabled: false
 ida:
@@ -141,6 +172,26 @@ tui:
   textSizing: true
 display:
   subagentLivePreview: false
-  showTokenUsage: true
-  showTurnTime: true
   cacheMissMarker: true
+  usage:
+    items:
+      - turn.time
+      - turn.tokens
+      - turn.cost
+      - request.stamp
+      - request.input
+      - request.output
+      - request.cache
+      - request.ttft
+      - request.rate
+      - request.delta
+mcp:
+  evalNamespaces: true
+tools:
+  commandDocs: builtins
+spotlight:
+  experiment:
+    enabled: true
+worktree:
+  onStart: ask
+  onExit: ask
